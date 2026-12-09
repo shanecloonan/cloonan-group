@@ -2,7 +2,10 @@
  *  MoneyFund Casino — Supabase persistence (best-effort, fail-silent)
  *  ---------------------------------------------------------------------------
  *  Writes settled sessions + their action logs to Supabase. Called from the
- *  game tables after every settle. We treat this as **optional**:
+ *  game tables after every settle. Signed-in real-chain hands are written by
+ *  `/api/casino/session` instead; this client insert is the play-money audit
+ *  trail and becomes a no-op once session inserts are revoked.
+ *  We treat this as **optional**:
  *
  *   • Anonymous users → no writes attempted, no error.
  *   • DB unavailable / table missing → log + swallow.

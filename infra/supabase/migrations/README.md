@@ -3,9 +3,23 @@
 Each `.sql` file in this folder is a self-contained, idempotent migration
 against the cloonan-group Supabase project (`xvjqxjakckkbfsdrntwk`).
 
+## Casino server settlement (2026-12-09)
+
+`2026-12-09-casino-server-settlement.sql` is the casino migration that still
+needs applying on project `xvjqxjakckkbfsdrntwk`. It locks balance changes to
+the service role, stores active server seeds out of the browser, and adds
+`casino_settlements` plus `casino_house_pnl`. Signed-in real-chain bets then
+resolve through `/api/casino/session`. Salon tables still need
+`2026-10-07-casino-salon-tables.sql` and `2026-10-07-casino-salon-arcade.sql`
+if those are not on the project yet.
+
+```bash
+npm run db:migrate -- infra/supabase/migrations/2026-12-09-casino-server-settlement.sql
+```
+
 ## Which one do I need to run right now?
 
-Just `2026-04-25-permawrite-repo-uniqueness.sql`. It:
+`2026-04-25-permawrite-repo-uniqueness.sql` is the older permawrite migration. It:
 
 - Adds a `genesis_tx` column to `permawrite_repos` (stores the Arweave TX id
   of the on-chain "repo created" declaration).
