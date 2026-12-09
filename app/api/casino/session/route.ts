@@ -1,14 +1,13 @@
 import { NextResponse } from "next/server";
 import { runCasinoSessionOp, SessionApiError } from "@/lib/casino/server-session";
 import { createServiceSupabase } from "@/lib/casino/service-supabase";
-import { requireUser, supabaseFromRequest } from "@/lib/casino/supabase-request";
+import { readCasinoUser } from "@/lib/casino/supabase-request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
-  const userClient = supabaseFromRequest(req);
-  const auth = await requireUser(userClient);
+  const auth = await readCasinoUser(req);
   if ("error" in auth) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   }

@@ -5,7 +5,9 @@
 -- migration:
 --   * keeps active server seeds in casino_seed_secrets (no client read)
 --   * records casino_settlements and casino_house_pnl from the service role
+--   * copies already-settled casino_sessions into casino_settlements
 --   * lets anon and authenticated read their own settlement rows
+--   * ranks settlements plus any settled session that has no settlement row
 --   * stops anon and authenticated from writing sessions, actions, or balances
 --
 -- Requires the earlier casino migrations. Safe to re-run.
@@ -194,7 +196,26 @@ $fn$;
 revoke all on function public.casino_record_house_pnl(date, text, text, numeric, numeric, numeric) from public, anon, authenticated;
 grant execute on function public.casino_record_house_pnl(date, text, text, numeric, numeric, numeric) to service_role;
 
--- Rankings count server settlements only, so a client-written session cannot place.
+-- Copy settled sessions that predate server settlement. A row the server
+-- already wrote is left in place, so re-running this file cannot double-count.
+insert into public.casino_settlements (
+  session_id, user_id, game_id, chain_id, token_symbol, stake, payout, pnl, created_at
+)
+select
+  s.id,
+  s.user_id,
+  s.game_id,
+  s.chain_id,
+  s.token_symbol,
+  s.stake,
+  s.stake + public.casino_session_pnl(s.result),
+  public.casino_session_pnl(s.result),
+  s.updated_at
+from public.casino_sessions s
+where s.status = 'settled'
+on conflict (session_id) do nothing;
+
+-- Rankings count settlements, plus settled sessions that never got a row.
 create or replace function public.casino_leaderboard_overall(
   p_limit int default 25,
   p_winners boolean default true
@@ -211,19 +232,30 @@ security definer
 set search_path = public
 stable
 as $$
+  with hands as (
+    select st.user_id, st.pnl, st.token_symbol
+    from public.casino_settlements st
+    union all
+    select s.user_id, public.casino_session_pnl(s.result), s.token_symbol
+    from public.casino_sessions s
+    where s.status = 'settled'
+      and not exists (
+        select 1 from public.casino_settlements st where st.session_id = s.id
+      )
+  )
   select
-    st.user_id,
-    public.casino_display_label(st.user_id, p.display_name) as display_label,
-    sum(st.pnl) as total_pnl,
+    h.user_id,
+    public.casino_display_label(h.user_id, p.display_name) as display_label,
+    sum(h.pnl) as total_pnl,
     count(*)::bigint as session_count,
-    max(st.token_symbol) as token_symbol
-  from public.casino_settlements st
-  left join public.casino_profiles p on p.user_id = st.user_id
+    max(h.token_symbol) as token_symbol
+  from hands h
+  left join public.casino_profiles p on p.user_id = h.user_id
   where coalesce(p.show_on_leaderboard, true)
-  group by st.user_id, p.display_name
-  having (p_winners and sum(st.pnl) > 0) or (not p_winners and sum(st.pnl) < 0)
-  order by case when p_winners then sum(st.pnl) end desc nulls last,
-           case when not p_winners then sum(st.pnl) end asc nulls last
+  group by h.user_id, p.display_name
+  having (p_winners and sum(h.pnl) > 0) or (not p_winners and sum(h.pnl) < 0)
+  order by case when p_winners then sum(h.pnl) end desc nulls last,
+           case when not p_winners then sum(h.pnl) end asc nulls last
   limit greatest(coalesce(p_limit, 25), 1);
 $$;
 
@@ -262,25 +294,50 @@ security definer
 set search_path = public
 stable
 as $$
+  with hands as (
+    select
+      st.session_id,
+      st.user_id,
+      st.game_id,
+      st.stake,
+      st.pnl,
+      st.token_symbol,
+      st.created_at as settled_at
+    from public.casino_settlements st
+    union all
+    select
+      s.id,
+      s.user_id,
+      s.game_id,
+      s.stake,
+      public.casino_session_pnl(s.result),
+      s.token_symbol,
+      s.updated_at
+    from public.casino_sessions s
+    where s.status = 'settled'
+      and not exists (
+        select 1 from public.casino_settlements st where st.session_id = s.id
+      )
+  )
   select
-    st.session_id,
-    st.user_id,
-    public.casino_display_label(st.user_id, p.display_name) as display_label,
-    st.game_id,
-    st.stake,
-    st.pnl as pnl,
-    st.token_symbol,
-    st.created_at as settled_at
-  from public.casino_settlements st
-  left join public.casino_profiles p on p.user_id = st.user_id
+    h.session_id,
+    h.user_id,
+    public.casino_display_label(h.user_id, p.display_name) as display_label,
+    h.game_id,
+    h.stake,
+    h.pnl as pnl,
+    h.token_symbol,
+    h.settled_at
+  from hands h
+  left join public.casino_profiles p on p.user_id = h.user_id
   where coalesce(p.show_on_leaderboard, true)
     and (
-      (p_kind = 'biggest_win' and st.pnl > 0)
-      or (p_kind = 'biggest_loss' and st.pnl < 0)
+      (p_kind = 'biggest_win' and h.pnl > 0)
+      or (p_kind = 'biggest_loss' and h.pnl < 0)
     )
   order by
-    case when p_kind = 'biggest_loss' then st.pnl end asc nulls last,
-    case when p_kind <> 'biggest_loss' then st.pnl end desc nulls last
+    case when p_kind = 'biggest_loss' then h.pnl end asc nulls last,
+    case when p_kind <> 'biggest_loss' then h.pnl end desc nulls last
   limit greatest(coalesce(p_limit, 25), 1);
 $$;
 
@@ -300,22 +357,47 @@ security definer
 set search_path = public
 stable
 as $$
+  with hands as (
+    select
+      st.session_id,
+      st.user_id,
+      st.game_id,
+      st.stake,
+      st.pnl,
+      st.token_symbol,
+      st.created_at as settled_at
+    from public.casino_settlements st
+    union all
+    select
+      s.id,
+      s.user_id,
+      s.game_id,
+      s.stake,
+      public.casino_session_pnl(s.result),
+      s.token_symbol,
+      s.updated_at
+    from public.casino_sessions s
+    where s.status = 'settled'
+      and not exists (
+        select 1 from public.casino_settlements st where st.session_id = s.id
+      )
+  )
   select
-    st.session_id,
-    st.game_id,
-    st.stake,
-    st.pnl as pnl,
-    st.token_symbol,
+    h.session_id,
+    h.game_id,
+    h.stake,
+    h.pnl as pnl,
+    h.token_symbol,
     case
       when coalesce(p.show_on_leaderboard, true) then
-        public.casino_display_label(st.user_id, p.display_name)
+        public.casino_display_label(h.user_id, p.display_name)
       else 'Private table'
     end as display_label,
-    st.created_at as settled_at,
+    h.settled_at,
     coalesce(p.show_on_leaderboard, true) as is_public
-  from public.casino_settlements st
-  left join public.casino_profiles p on p.user_id = st.user_id
-  order by st.created_at desc
+  from hands h
+  left join public.casino_profiles p on p.user_id = h.user_id
+  order by h.settled_at desc
   limit greatest(coalesce(p_limit, 50), 1);
 $$;
 

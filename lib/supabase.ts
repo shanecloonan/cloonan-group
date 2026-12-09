@@ -1,10 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl =
+export const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ??
   "https://xvjqxjakckkbfsdrntwk.supabase.co";
 
-const supabaseAnonKey =
+export const supabaseAnonKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2anF4amFrY2trYmZzZHJudHdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyOTI0NTQsImV4cCI6MjA4ODg2ODQ1NH0.-yAgsCoJDviO5eS4hym15kI9q6nFDw9HA237_jM7224";
 

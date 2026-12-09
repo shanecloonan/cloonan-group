@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { serverCreditDeposit } from "@/lib/casino/deposit-credit";
-import { requireUser, supabaseFromRequest } from "@/lib/casino/supabase-request";
+import { createServiceSupabase } from "@/lib/casino/service-supabase";
+import { readCasinoUser } from "@/lib/casino/supabase-request";
 import type { ChainId, TokenSpec } from "@/lib/casino";
 
 export const runtime = "nodejs";
@@ -15,10 +16,16 @@ interface Body {
 }
 
 export async function POST(req: Request) {
-  const supabase = supabaseFromRequest(req);
-  const auth = await requireUser(supabase);
+  const auth = await readCasinoUser(req);
   if ("error" in auth) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+  const supabase = createServiceSupabase();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "SUPABASE_SERVICE_ROLE_KEY not configured" },
+      { status: 503 },
+    );
   }
 
   let body: Body;

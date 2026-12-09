@@ -8,8 +8,11 @@ against the cloonan-group Supabase project (`xvjqxjakckkbfsdrntwk`).
 `2026-12-09-casino-server-settlement.sql` is the casino migration that still
 needs applying on project `xvjqxjakckkbfsdrntwk`. It locks balance changes to
 the service role, stores active server seeds out of the browser, and adds
-`casino_settlements` plus `casino_house_pnl`. Signed-in real-chain bets then
-resolve through `/api/casino/session`. Salon tables still need
+`casino_settlements` plus `casino_house_pnl`. It copies settled
+`casino_sessions` into `casino_settlements`. Leaderboard, records, and the
+bet feed keep those historical hands, and still count a settled session that
+has no settlement row. Signed-in real-chain bets then resolve through
+`/api/casino/session`. Salon tables still need
 `2026-10-07-casino-salon-tables.sql` and `2026-10-07-casino-salon-arcade.sql`
 if those are not on the project yet.
 
