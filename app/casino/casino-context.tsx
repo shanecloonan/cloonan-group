@@ -218,7 +218,7 @@ export function CasinoProvider({
   // from where the previous session left off).
   useEffect(() => {
     if (!persistent) return;
-    void reloadSeedPair();
+    void reloadSeedPair().then(() => setSeedEpoch((n) => n + 1));
   }, [persistent, reloadSeedPair]);
 
   // History persisted to localStorage so it survives navigations to
@@ -264,11 +264,24 @@ export function CasinoProvider({
   }, [historyStorageKey]);
 
   const [lastRevealedSeed, setLastRevealedSeed] = useState<{ serverSeed: string; hash: string } | null>(null);
+  const [seedEpoch, setSeedEpoch] = useState(0);
   const rotateSeed = useCallback(() => {
+    const reveal = (r: { retired: SeedPair; next: SeedPair }) => {
+      setLastRevealedSeed({ serverSeed: r.retired.serverSeed ?? "", hash: r.retired.serverSeedHash });
+      setSeedEpoch((n) => n + 1);
+      return r;
+    };
     const r = rawRotate();
-    setLastRevealedSeed({ serverSeed: r.retired.serverSeed ?? "", hash: r.retired.serverSeedHash });
-    return r;
-  }, [rawRotate]);
+    if (r instanceof Promise) {
+      void r.then(reveal).catch((e) => console.warn("CasinoContext.rotateSeed:", (e as Error).message));
+      const cur = getSeedPair();
+      return {
+        retired: { ...cur, status: "retired" as const, retiredAt: new Date().toISOString() },
+        next: cur,
+      };
+    }
+    return reveal(r);
+  }, [rawRotate, getSeedPair]);
   const dismissRevealedSeed = useCallback(() => setLastRevealedSeed(null), []);
 
   // Fresh in-memory ledger each load — auto-credit when broke so guests never get stuck.
@@ -372,7 +385,7 @@ export function CasinoProvider({
       lastRevealedSeed,
       dismissRevealedSeed,
     }),
-    [chainId, token, driver, ledger, userId, persistent, getSeedPair, rotateSeed, balance, refreshBalance, history, pushHistory, depositPlayMoney, playMoney, stats, lastRevealedSeed, dismissRevealedSeed],
+    [chainId, token, driver, ledger, userId, persistent, getSeedPair, rotateSeed, balance, refreshBalance, history, pushHistory, depositPlayMoney, playMoney, stats, lastRevealedSeed, dismissRevealedSeed, seedEpoch],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

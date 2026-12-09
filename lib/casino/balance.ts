@@ -174,9 +174,9 @@ export class InMemoryLedger implements Ledger {
  * created in the migration (`casino_apply_balance_mutation`) so concurrent
  * sessions across browser tabs can't double-spend.
  *
- * NOTE: this class silently no-ops if the table doesn't exist yet — the
- * casino runs in dev-mock mode with `InMemoryLedger` until production
- * infrastructure is provisioned (Phase 2 of the roadmap).
+ * Reads are the signed-in user's own rows. Mutations throw: a browser
+ * credit would mint chips. `/api/casino/session` applies the ledger with
+ * the service role after the game engine settles the hand.
  */
 export class SupabaseLedger implements Ledger {
   async getBalance(userId: string, chainId: ChainId, token: TokenSpec): Promise<Balance> {
@@ -235,33 +235,13 @@ export class SupabaseLedger implements Ledger {
   }
 
   private async applyMutation(
-    args: BalanceMutation,
-    op: "credit" | "lock" | "unlock" | "burn",
+    _args: BalanceMutation,
+    _op: "credit" | "lock" | "unlock" | "burn",
   ): Promise<Balance> {
-    const { data, error } = await supabase.rpc("casino_apply_balance_mutation", {
-      p_user_id: args.userId,
-      p_chain_id: args.chainId,
-      p_token_symbol: args.token.symbol,
-      p_token_address: args.token.address,
-      p_token_decimals: args.token.decimals,
-      p_op: op,
-      p_delta: args.delta.toString(),
-      p_reason: args.reason,
-      p_session_id: args.sessionId ?? null,
-      p_tx_hash: args.txHash ?? null,
-    });
-    if (error) throw error;
-    const row = (data as { available: string; locked: string } | null) ?? {
-      available: "0",
-      locked: "0",
-    };
-    return {
-      userId: args.userId,
-      chainId: args.chainId,
-      token: args.token,
-      available: BigInt(row.available),
-      locked: BigInt(row.locked),
-    };
+    // The browser anon key can see this module. Balance changes for a signed-in
+    // real-chain bet go through /api/casino/session, which calls the RPC with
+    // the service role. A direct client credit would mint chips.
+    throw new Error("Balance changes run on the server");
   }
 }
 

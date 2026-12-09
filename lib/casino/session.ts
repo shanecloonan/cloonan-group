@@ -323,8 +323,10 @@ export class CasinoSessionDriver {
  * ------------------------------------------------------------------------- */
 
 import { devLedger, InMemoryLedger, SupabaseLedger, type Ledger } from "./balance";
+import { RemoteSessionDriver } from "./remote-session";
 import { newSeedPair } from "./rng";
-import { InMemorySeedStore, SupabaseSeedStore, ensureCasinoUserRow, type SeedStore } from "./seed-store";
+import { supabase } from "../supabase";
+import { InMemorySeedStore } from "./seed-store";
 
 export interface SessionFactoryConfig {
   defaultUserId: string;
@@ -334,11 +336,26 @@ export interface SessionFactoryConfig {
   seedInitialBalance?: bigint;
 }
 
+export interface SessionDriver {
+  openSession<Action, State>(game: Game<Action, State>, bet: Bet): Promise<Session<Action, State>>;
+  applyAction<Action, State>(
+    game: Game<Action, State>,
+    session: Session<Action, State>,
+    action: Action,
+    extraLockUnits?: bigint,
+  ): Promise<Session<Action, State>>;
+  settleSession<Action, State>(
+    game: Game<Action, State>,
+    session: Session<Action, State>,
+  ): Promise<Session<Action, State>>;
+  voidSession<Action, State>(session: Session<Action, State>, refundUnits: bigint): Promise<Session<Action, State>>;
+}
+
 export interface BuiltSessionDriver {
-  driver: CasinoSessionDriver;
+  driver: SessionDriver;
   ledger: Ledger;
   getSeedPair: () => SeedPair;
-  rotateSeed: (newClientSeed?: string) => { retired: SeedPair; next: SeedPair };
+  rotateSeed: (newClientSeed?: string) => { retired: SeedPair; next: SeedPair } | Promise<{ retired: SeedPair; next: SeedPair }>;
   /** Whether this driver writes to a persistent backend. */
   persistent: boolean;
   /** Async-refresh the seed pair from the backing store. */
@@ -418,54 +435,46 @@ export interface AuthSessionDriverConfig {
  */
 export function buildAuthSessionDriver(cfg: AuthSessionDriverConfig): BuiltSessionDriver {
   const ledger = new SupabaseLedger();
-  const store = new SupabaseSeedStore();
-
-  // Local cache; the actual authoritative pair lives in Supabase but we
-  // hold a working copy so the session driver can be synchronous.
-  let activePair = newSeedPair({ userId: cfg.userId });
-
-  // Fire-and-forget user row creation + initial seed pair fetch.
-  void (async () => {
-    await ensureCasinoUserRow(cfg.userId);
-    const fromDb = await store.getActiveSeedPair(cfg.userId);
-    // If the DB had an active pair we couldn't reuse (no server_seed in
-    // memory), `store.getActiveSeedPair` returned a brand-new one already
-    // persisted. Either way, sync local with whatever store gave us.
-    activePair = fromDb;
-  })();
-
-  const driver = new CasinoSessionDriver({
-    ledger,
-    async getActiveSeedPair() {
-      return activePair;
-    },
-    async saveSeedPair(pair: SeedPair) {
-      activePair = pair;
-      await store.saveSeedPair(pair);
-    },
-  });
+  const remote = new RemoteSessionDriver();
+  // Empty commit until reloadSeedPair pulls the server-held hash. The raw
+  // server seed never lives in this process for a signed-in player.
+  let activePair: SeedPair = {
+    id: "00000000-0000-0000-0000-000000000000",
+    userId: cfg.userId,
+    serverSeed: null,
+    serverSeedHash: "",
+    clientSeed: "",
+    nonce: 0,
+    status: "active",
+    createdAt: new Date().toISOString(),
+    retiredAt: null,
+  };
 
   return {
-    driver,
+    driver: remote,
     ledger,
     persistent: true,
     getSeedPair: () => activePair,
     async reloadSeedPair() {
-      activePair = await store.getActiveSeedPair(cfg.userId);
+      const next = await remote.fetchSeed();
+      if (next) activePair = { ...next, serverSeed: null };
       return activePair;
     },
     rotateSeed(newClientSeed?: string) {
-      const retired: SeedPair = {
-        ...activePair,
-        status: "retired",
-        retiredAt: new Date().toISOString(),
-      };
-      const next = newSeedPair({ userId: cfg.userId, clientSeed: newClientSeed });
-      // Fire-and-forget DB writes — UI reflects optimistic rotation.
-      void store.saveSeedPair(retired);
-      void store.saveSeedPair(next);
-      activePair = next;
-      return { retired, next };
+      return remote.rotate(newClientSeed).then((rotated) => {
+        activePair = { ...rotated.next, serverSeed: null };
+        return { retired: rotated.retired, next: activePair };
+      }).catch(async (err: unknown) => {
+        const { data } = await supabase.auth.getSession();
+        if (data.session) throw err;
+        const retired: SeedPair = {
+          ...activePair,
+          status: "retired",
+          retiredAt: new Date().toISOString(),
+        };
+        activePair = newSeedPair({ userId: cfg.userId, clientSeed: newClientSeed });
+        return { retired, next: activePair };
+      });
     },
   };
 }

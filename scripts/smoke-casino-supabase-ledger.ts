@@ -193,11 +193,24 @@ function header(s: string) {
 
     // Rotate path. The seed must change locally even if DB write fails.
     const before = built.getSeedPair();
-    const r = built.rotateSeed();
+    const r = await Promise.resolve(built.rotateSeed());
     if (r.next.id === before.id) fail("rotate must change local active pair");
     pass("rotate changes local active pair");
     assertEq(r.retired.status, "retired", "retired pair status flipped");
     assertEq(r.next.status, "active", "new pair is active");
+
+    try {
+      await ledger.credit({
+        userId: fakeUuid,
+        chainId: "dev-mock",
+        token: DEV_TOKEN,
+        delta: 1n,
+        reason: "deposit",
+      });
+      fail("browser ledger must refuse credits");
+    } catch {
+      pass("browser ledger refuses balance mutations");
+    }
   }
 
   /* -------------------------------------------------------------------------
