@@ -3,18 +3,17 @@
 Each `.sql` file in this folder is a self-contained, idempotent migration
 against the cloonan-group Supabase project (`xvjqxjakckkbfsdrntwk`).
 
-## Casino server settlement (2026-12-09)
+## Casino migrations applied (2026-12-09)
 
-`2026-12-09-casino-server-settlement.sql` is the casino migration that still
-needs applying on project `xvjqxjakckkbfsdrntwk`. It locks balance changes to
-the service role, stores active server seeds out of the browser, and adds
-`casino_settlements` plus `casino_house_pnl`. It copies settled
-`casino_sessions` into `casino_settlements`. Leaderboard, records, and the
-bet feed keep those historical hands, and still count a settled session that
-has no settlement row. Signed-in real-chain bets then resolve through
-`/api/casino/session`. Salon tables still need
-`2026-10-07-casino-salon-tables.sql` and `2026-10-07-casino-salon-arcade.sql`
-if those are not on the project yet.
+Applied on project `xvjqxjakckkbfsdrntwk`, in this order:
+`2026-12-09-casino-server-settlement.sql` (balance changes locked to the
+service role, `casino_settlements`, `casino_house_pnl`),
+`2026-10-07-casino-salon-tables.sql`, `2026-10-07-casino-salon-arcade.sql`,
+and `2026-12-09-casino-salon-trigger-lockdown.sql`. Signed-in real-chain bets
+resolve through `/api/casino/session`. Salon tables are play-money house chips
+kept on the table row; they never touch the balance ledger. Re-running the
+salon-tables file after the arcade file resets `salon_spin` / `salon_bet` to
+the classic versions, so re-run the arcade file afterwards.
 
 ```bash
 npm run db:migrate -- infra/supabase/migrations/2026-12-09-casino-server-settlement.sql
