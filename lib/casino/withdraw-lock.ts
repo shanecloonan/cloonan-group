@@ -1,5 +1,6 @@
 /**
- * Server-side lock / unlock before on-chain withdraw (JWT-authenticated RPC).
+ * Server-side lock / unlock before on-chain withdraw.
+ * The route authenticates the user, then applies the ledger with the service role.
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
