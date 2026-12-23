@@ -9,6 +9,8 @@ import { SUBSIDIARY_SEED, subsidiaryUrl } from "./subsidiaries";
  */
 const SHARE_IMAGE: Record<string, string> = {
   "Antler Gear": "/brands/share/antlergear.png",
+  GlobeSheet: "/brands/share/globesheet.png",
+  "AI Backing": "/brands/share/aibacking.png",
   "Daily 2x": "/brands/share/daily2x.png",
   "PFP Chain": "/brands/share/pfpchain.png",
   "TVN News": "/brands/share/tvnnews.jpg",
@@ -33,8 +35,8 @@ function bareDomain(url: string) {
 
 /**
  * Active brands. Membership here is the active flag: a subsidiary in
- * SUBSIDIARY_SEED is active only when it has a live URL and a share image
- * in SHARE_IMAGE. Every other seed stays on the entity chart.
+ * SUBSIDIARY_SEED is shown when it has a live URL and a share image
+ * in SHARE_IMAGE. The entity chart uses the same seed list.
  */
 export const ACTIVE_BRAND_CARDS = SUBSIDIARY_SEED.flatMap((seed) => {
   const url = subsidiaryUrl(seed);
