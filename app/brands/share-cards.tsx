@@ -13,6 +13,8 @@ const SHARE_IMAGE: Record<string, string> = {
   Vecey: "/brands/share/vecey.png",
   Aerdale: "/brands/share/aerdale.png",
   Deltamorph: "/brands/share/deltamorph.png",
+  "Staten Richmond": "/brands/share/statenrichmond.png",
+  Everyonesinfo: "/brands/share/everyonesinfo.jpg",
   "AI Backing": "/brands/share/aibacking.png",
   "Daily 2x": "/brands/share/daily2x.png",
   "PFP Chain": "/brands/share/pfpchain.png",

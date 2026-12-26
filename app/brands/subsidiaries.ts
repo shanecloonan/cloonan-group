@@ -34,6 +34,15 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     site: "www.deltamorph.com",
   },
   {
+    name: "Staten Richmond",
+    desc: "Global Wealth Management.",
+  },
+  {
+    name: "Everyonesinfo",
+    desc: "Everyone's Information. The world's largest data broker.",
+    site: "www.everyonesinfo.com",
+  },
+  {
     name: "AI Backing",
     desc: "The #1 source of AI funding in North America.",
     site: "www.aibacking.com",
