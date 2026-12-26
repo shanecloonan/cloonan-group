@@ -29,6 +29,11 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     site: "www.aerdale.com",
   },
   {
+    name: "Deltamorph",
+    desc: "Studio for hearing parts, writing songs, and producing on the soundboard.",
+    site: "www.deltamorph.com",
+  },
+  {
     name: "AI Backing",
     desc: "The #1 source of AI funding in North America.",
     site: "www.aibacking.com",

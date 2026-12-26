@@ -12,6 +12,7 @@ const SHARE_IMAGE: Record<string, string> = {
   GlobeSheet: "/brands/share/globesheet.png",
   Vecey: "/brands/share/vecey.png",
   Aerdale: "/brands/share/aerdale.png",
+  Deltamorph: "/brands/share/deltamorph.png",
   "AI Backing": "/brands/share/aibacking.png",
   "Daily 2x": "/brands/share/daily2x.png",
   "PFP Chain": "/brands/share/pfpchain.png",
@@ -27,6 +28,7 @@ const SHARE_IMAGE: Record<string, string> = {
 /** Intrinsic size when the live og:image is not 1200×630. */
 const SHARE_SIZE: Record<string, { width: number; height: number }> = {
   "Antler Gear": { width: 872, height: 516 },
+  Deltamorph: { width: 1200, height: 1158 },
   "USD Bill": { width: 1168, height: 784 },
 };
 
