@@ -84,7 +84,7 @@ CASINO_OPERATOR_KEY=0x...   # private key for the OPERATOR address above
 
 
 
-Restart Next.js. `/casino/wallet` will enable deposit/withdraw on that chain; `/api/casino/vault-status` reports readiness.
+Restart the TenX Casino app so wallet deposit/withdraw and vault-status can pick up the new addresses.
 
 
 

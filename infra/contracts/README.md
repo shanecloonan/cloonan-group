@@ -2,9 +2,8 @@
 
 These files are **specifications**, not deployed contracts. They are
 checked into the repo so the engineering team has a single source of
-truth for what Phase 2 (Ethereum) and Phase 3 (Solana) will deploy. They
-are referenced by `docs/CASINO_ARCHITECTURE.md` and by the chain adapters
-in `lib/casino/chain-adapter.ts`.
+truth for what Phase 2 (Ethereum) and Phase 3 (Solana) will deploy.
+TenX Casino now runs the live product on `tenxcasino.com`.
 
 | Path                                              | Purpose                                       |
 | ------------------------------------------------- | --------------------------------------------- |
@@ -34,4 +33,4 @@ in `lib/casino/chain-adapter.ts`.
   to the existing `WalletProvider` in `lib/wallet-context.tsx`.
 - VRF integration — separate sub-contracts referenced by these vaults.
 
-See `docs/CASINO_ARCHITECTURE.md` for the full rollout plan.
+The live casino UI and API routes now run on `tenxcasino.com`.
