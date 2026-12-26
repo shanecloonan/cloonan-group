@@ -6,8 +6,8 @@ import { useState, useEffect } from "react";
 import { useWallet } from "@/lib/wallet-context";
 
 const BASE_NAV = [
-  { label: "Brands", href: "/brands" },
   { label: "Home", href: "/" },
+  { label: "Brands", href: "/brands" },
   { label: "Wallets", href: "/wallets" },
   { label: "Contracts", href: "/contracts" },
   { label: "About", href: "/about" },
