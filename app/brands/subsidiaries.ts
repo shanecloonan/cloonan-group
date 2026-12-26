@@ -19,6 +19,11 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     desc: "Explore the world. Select a country to open its profile.",
   },
   {
+    name: "Vecey",
+    desc: "Eau de parfum.",
+    site: "www.vecey.com",
+  },
+  {
     name: "AI Backing",
     desc: "The #1 source of AI funding in North America.",
     site: "www.aibacking.com",

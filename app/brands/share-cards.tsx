@@ -10,6 +10,7 @@ import { SUBSIDIARY_SEED, subsidiaryUrl } from "./subsidiaries";
 const SHARE_IMAGE: Record<string, string> = {
   "Antler Gear": "/brands/share/antlergear.png",
   GlobeSheet: "/brands/share/globesheet.png",
+  Vecey: "/brands/share/vecey.png",
   "AI Backing": "/brands/share/aibacking.png",
   "Daily 2x": "/brands/share/daily2x.png",
   "PFP Chain": "/brands/share/pfpchain.png",
