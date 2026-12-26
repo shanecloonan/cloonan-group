@@ -14,7 +14,7 @@
   "name": "Grasberg",
   "commodity": "Copper, gold",
   "where": "Indonesia (Papua)",
-  "why": "Top-3 Cu + top Au mine; ramping back from 2025 mud rush to full by end-2027.",
+  "why": "Top-3 Cu + top Au mine; still ramping back from the 2025 mud rush, with full rates targeted by end-2027.",
   "price": "Modestly underpriced",
   "conf": "Med",
   "early": "FCX while ramp discount lasts"
@@ -24,7 +24,7 @@
   "name": "Kamoa-Kakula",
   "commodity": "Copper",
   "where": "DR Congo",
-  "why": "Highest-grade large Cu mine; in-country smelter; 2026 ~290-310 kt.",
+  "why": "Highest-grade large Cu mine; in-country smelter; 2026 output guided ~290-310 kt.",
   "price": "Modestly underpriced",
   "conf": "Med",
   "early": "Ivanhoe Mines (IVN)"
@@ -454,7 +454,7 @@
   "name": "Kathleen Valley",
   "commodity": "Lithium (spodumene)",
   "where": "Western Australia",
-  "why": "New underground Li mine; expansion FID 2026.",
+  "why": "New underground Li mine; 2026 expansion decision feeds the 2027 ramp.",
   "price": "Modestly underpriced",
   "conf": "Med",
   "early": "Liontown"
@@ -1134,7 +1134,7 @@
   "name": "Florence Copper",
   "commodity": "Copper",
   "where": "Arizona, USA",
-  "why": "In-situ copper recovery; first cathode 2025",
+  "why": "In-situ copper recovery; first cathode poured in 2025, now in the early commercial ramp.",
   "price": "Modestly underpriced",
   "conf": "Med",
   "early": "Taseko Mines (TGB)"
