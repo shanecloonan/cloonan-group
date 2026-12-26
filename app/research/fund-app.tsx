@@ -223,8 +223,8 @@ export default function FundApp() {
                 MoneyFund Research Desk
               </h1>
               <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-brand-400">
-                Thesis tracker for the 2027–2047 allocation horizon. Eleven books, ranked by
-                conviction, with a standing bias toward underpriced, early-stage upside.
+                As of December 2026. Thesis tracker for the 2027–2047 allocation horizon. Eleven books,
+                ranked by conviction, with a standing bias toward underpriced, early-stage upside.
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
@@ -466,7 +466,7 @@ export default function FundApp() {
             Valuation labels and confidence reflect internal judgment at time of writing; prices and
             multiples are point-in-time.
           </p>
-          <p className="font-mono">Horizon 2027–2047 · {SECTIONS.length} books · {ROWS.length} positions</p>
+          <p className="font-mono">As of December 2026 · Horizon 2027–2047 · {SECTIONS.length} books · {ROWS.length} positions</p>
         </footer>
       </div>
     </main>

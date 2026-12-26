@@ -3,19 +3,19 @@
   "rank": 1,
   "name": "NVIDIA Rubin GPU / Vera Rubin NVL72",
   "maker": "NVIDIA",
-  "why": "Default AI-factory accelerator from H2 2026; 288GB HBM4, CUDA lock-in, 7-chip platform",
-  "price": "Modestly underpriced",
+  "why": "Default AI-factory accelerator, shipping since Aug 2026; 288GB HBM4, CUDA lock-in, 7-chip platform. AWS P7 generally available 1 Dec 2026.",
+  "price": "Strongly underpriced",
   "conf": "High",
-  "early": "NVDA (about 17.5x forward EPS)"
+  "early": "NVDA (about 8.5x forward EPS)"
  },
  {
   "rank": 2,
   "name": "TSMC N2 / N2P / A16 process family",
   "maker": "TSMC",
-  "why": "Sole volume leading-edge foundry for Apple, NVIDIA, AMD; A16 backside power ramps 2027 with NVIDIA first",
+  "why": "Sole volume leading-edge foundry; N2 in HVM since Q4 2025. A16 backside power is production-ready, with volume production targeted for 2027 and NVIDIA Feynman the lead AI customer.",
   "price": "Modestly underpriced",
   "conf": "High",
-  "early": "TSM ADR or 2330.TW"
+  "early": "TSM ADR or 2330.TW (about 15x forward EPS)"
  },
  {
   "rank": 3,
@@ -48,7 +48,7 @@
   "rank": 6,
   "name": "NVIDIA Rubin Ultra + Kyber NVL144 rack",
   "maker": "NVIDIA",
-  "why": "H2 2027: 4 compute dies, 1TB HBM4E, NVLink 7, 144 GPUs per rack",
+  "why": "H2 2027 follow-on: 4 compute dies, 1TB HBM4E, NVLink 7, 144 GPUs per rack",
   "price": "Modestly underpriced",
   "conf": "High",
   "early": "NVDA"
@@ -69,7 +69,7 @@
   "why": "Only US HBM maker; HBM4 in volume, HBM4E 2027; DRAM supercycle",
   "price": "Strongly underpriced",
   "conf": "High",
-  "early": "MU (about 6x forward EPS)"
+  "early": "MU (about 3.7x forward EPS)"
  },
  {
   "rank": 9,
@@ -93,7 +93,7 @@
   "rank": 11,
   "name": "AMD Instinct MI455X / Helios rack",
   "maker": "AMD",
-  "why": "Only merchant GPU rival at rack scale; 432GB HBM4; Meta 6GW and OpenAI deals",
+  "why": "Only merchant GPU rival at rack scale; MI455X/Helios launched 12 Nov 2026 with 432GB HBM4; Meta 6GW and OpenAI deals",
   "price": "Fair",
   "conf": "High",
   "early": "AMD"
@@ -138,7 +138,7 @@
   "rank": 16,
   "name": "AWS Trainium3 / Trainium4",
   "maker": "Amazon (Annapurna Labs)",
-  "why": "GA in 2026, 144-chip UltraServers; Anthropic anchor; cheapest-at-scale story",
+  "why": "Trainium3 in market in 2026 on 144-chip UltraServers; Anthropic anchor; cheapest-at-scale story. Trainium4 is the next step.",
   "price": "Modestly underpriced",
   "conf": "High",
   "early": "AMZN; MRVL, Alchip (3661.TW)"
@@ -165,10 +165,10 @@
   "rank": 19,
   "name": "Intel 18A / 14A process (with High-NA)",
   "maker": "Intel Foundry",
-  "why": "Only Western leading-edge alternative to TSMC; 14A risk production 2027",
-  "price": "Modestly overpriced",
+  "why": "Only Western leading-edge alternative to TSMC; 18A in HVM with yields ~70% and Panther Lake/Clearwater Forest shipping. 14A first internal product targeted 2027.",
+  "price": "Fair",
   "conf": "Med",
-  "early": "INTC (about 54x forward EPS)"
+  "early": "INTC (about 32x forward EPS)"
  },
  {
   "rank": 20,
@@ -957,7 +957,7 @@
   "rank": 107,
   "name": "TSMC N3P / N3X",
   "maker": "TSMC",
-  "why": "Workhorse node for 2025-27 accelerators",
+  "why": "Workhorse node for 2026-28 accelerators still on the N3 family",
   "price": "Modestly underpriced",
   "conf": "High",
   "early": "TSM"
@@ -975,7 +975,7 @@
   "rank": 109,
   "name": "AMD Instinct MI355X",
   "maker": "AMD",
-  "why": "CDNA 4 on N3; 288GB HBM3E; Oracle and neocloud volume",
+  "why": "Prior-gen CDNA 4 installed base after the MI400 launch; 288GB HBM3E; Oracle and neocloud volume",
   "price": "Modestly underpriced",
   "conf": "Med",
   "early": "AMD"
@@ -1776,7 +1776,7 @@
   "rank": 198,
   "name": "Qualcomm AI200 / AI250 rack accelerators",
   "maker": "Qualcomm",
-  "why": "LPDDR-based inference racks from 2026; Humain anchor customer",
+  "why": "LPDDR-based inference racks entering the 2026-27 cycle; Humain anchor customer",
   "price": "Modestly underpriced",
   "conf": "Low",
   "early": "QCOM"
@@ -1785,7 +1785,7 @@
   "rank": 199,
   "name": "Intel Nova Lake (Core Ultra 400)",
   "maker": "Intel",
-  "why": "2026 desktop/mobile with N2 compute tiles",
+  "why": "Early-2027 desktop/mobile with N2 compute tiles; Nova Lake wafers starting",
   "price": "Fair",
   "conf": "Med",
   "early": "INTC"

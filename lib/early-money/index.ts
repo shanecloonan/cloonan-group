@@ -1,5 +1,5 @@
 /**
- * Early Money / Money Fund thesis tracker (2027–2047).
+ * Early Money / Money Fund thesis tracker (2027–2047), desk notes as of December 2026.
  * Source of truth: the static JSON lists in ./data — names and fields are
  * rendered as-is; this module only normalizes them into one row shape.
  */

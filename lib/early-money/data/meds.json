@@ -13,11 +13,11 @@
   "rank": 2,
   "name": "Foundayo (orforglipron)",
   "maker": "Eli Lilly",
-  "indication": "Obesity; T2D filing",
-  "why": "Oral small-molecule GLP-1, approved 1 Apr 2026, no food/water rules, cheap to make; self-pay from $149/mo. Built for global primary-care scale.",
+  "indication": "Obesity, T2D",
+  "why": "Oral small-molecule GLP-1; obesity approval 1 Apr 2026 and T2D approval 11 Dec 2026. No food/water rules, cheap to make; self-pay from $149/mo. Built for global primary-care scale.",
   "price": "Modestly underpriced",
   "conf": "High",
-  "early": "Launch 2026 · ramp 2027–30"
+  "early": "Launch · obesity ramp 2027–30; T2D from Dec 2026"
  },
  {
   "rank": 3,
@@ -34,7 +34,7 @@
   "name": "Wegovy / Ozempic / Wegovy pill (semaglutide)",
   "maker": "Novo Nordisk",
   "indication": "Obesity, T2D, CV risk, MASH, CKD",
-  "why": "Broadest outcomes evidence in class; Wegovy pill launched Jan 2026 (~$350M Q1). Ex-US generics from 2026, US LOE early 2030s.",
+  "why": "Broadest outcomes evidence in class; Wegovy pill launched Jan 2026. Ex-US generic erosion is under way; US LOE early 2030s.",
   "price": "Fair",
   "conf": "High",
   "early": "Mature · generic erosion ahead"
@@ -51,13 +51,13 @@
  },
  {
   "rank": 6,
-  "name": "CagriSema (cagrilintide + semaglutide)",
+  "name": "Glemway (CagriSema)",
   "maker": "Novo Nordisk",
   "indication": "Obesity, T2D",
-  "why": "Amylin + GLP-1 combo filed Dec 2025; FDA decision expected around Q4 2026. Novo's main answer to tirzepatide.",
-  "price": "Fair",
+  "why": "Amylin + GLP-1 combo approved 17 Dec 2026 as Glemway; US launch targeted early Jan 2027. Novo's main answer to tirzepatide.",
+  "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Decision late 2026"
+  "early": "Approved · launch early Jan 2027"
  },
  {
   "rank": 7,
@@ -71,13 +71,13 @@
  },
  {
   "rank": 8,
-  "name": "daraxonrasib",
+  "name": "Rasonque (daraxonrasib)",
   "maker": "Revolution Medicines",
   "indication": "2L metastatic pancreatic cancer; RAS-mutant tumors",
-  "why": "RASolute 302: OS 13.2 vs 6.7 mo (HR 0.40). First broad RAS(ON) drug; 1L pancreatic, lung and colorectal trials follow.",
+  "why": "First broad RAS(ON) drug, approved 26 Aug 2026 as Rasonque after RASolute 302 OS 13.2 vs 6.7 mo (HR 0.40). 1L pancreatic, lung and colorectal trials follow.",
   "price": "Strongly underpriced",
   "conf": "High",
-  "early": "Filing/approval 2026–27"
+  "early": "Approved · launch ramp 2027"
  },
  {
   "rank": 9,
@@ -124,10 +124,10 @@
   "name": "Lipfendra (enlicitide)",
   "maker": "Merck & Co.",
   "indication": "Hypercholesterolemia incl. HeFH",
-  "why": "First oral PCSK9 inhibitor, approved 15 Jul 2026. A pill could take PCSK9 into mass primary care; CORALreef outcomes trial pending.",
+  "why": "First oral PCSK9 inhibitor, approved 15 Jul 2026. A pill could take PCSK9 into mass primary care; CORALreef outcomes trial still pending.",
   "price": "Strongly underpriced",
   "conf": "High",
-  "early": "Launch 2026"
+  "early": "Launch · outcomes pending"
  },
  {
   "rank": 14,
@@ -137,7 +137,7 @@
   "why": "Aldosterone synthase inhibitor approved 15 May 2026; huge population; dapagliflozin combo in CKD next.",
   "price": "Modestly underpriced",
   "conf": "High",
-  "early": "Launch 2026"
+  "early": "Launch · CKD combo next"
  },
  {
   "rank": 15,
@@ -154,10 +154,10 @@
   "name": "ivonescimab",
   "maker": "Summit Therapeutics / Akeso",
   "indication": "NSCLC (EGFRm post-TKI; 1L)",
-  "why": "PD-1xVEGF bispecific; US PDUFA 14 Nov 2026. HARMONi-3 squamous interim PFS missed its bar (May 2026); final data pending.",
-  "price": "Modestly overpriced",
+  "why": "PD-1xVEGF bispecific; FDA issued a Complete Response Letter on 15 Nov 2026 after HARMONi-3 squamous interim PFS missed its bar. US path now needs a new filing or additional data.",
+  "price": "Strongly overpriced",
   "conf": "Low",
-  "early": "Binary · PDUFA Nov 2026"
+  "early": "CRL Nov 2026 · path reset"
  },
  {
   "rank": 17,
@@ -184,20 +184,20 @@
   "name": "obicetrapib",
   "maker": "NewAmsterdam Pharma / Menarini",
   "indication": "LDL lowering; ASCVD",
-  "why": "Oral CETP inhibitor with strong LDL and Lp(a) lowering; PREVAIL outcomes trial is the key catalyst.",
+  "why": "Oral CETP inhibitor with strong LDL and Lp(a) lowering; PREVAIL interim is guided for Q1 2027.",
   "price": "Strongly underpriced",
   "conf": "Med",
-  "early": "CVOT data ~2026–27"
+  "early": "CVOT interim Q1 2027"
  },
  {
   "rank": 20,
-  "name": "icotrokinra",
+  "name": "Icotyde (icotrokinra)",
   "maker": "Johnson & Johnson",
   "indication": "Plaque psoriasis; ulcerative colitis",
-  "why": "First oral IL-23 receptor peptide; injectable-like efficacy in a pill. Filed 2025; launch expected 2026–27.",
+  "why": "First oral IL-23 receptor peptide, approved 18 Mar 2026 as Icotyde. Injectable-like efficacy in a pill; launch ramp is the 2027 test.",
   "price": "Modestly underpriced",
   "conf": "High",
-  "early": "Approval 2026–27"
+  "early": "Approved · launch ramp"
  },
  {
   "rank": 21,
@@ -224,7 +224,7 @@
   "name": "lepodisiran",
   "maker": "Eli Lilly",
   "indication": "Elevated Lp(a), ASCVD risk",
-  "why": "Once- or twice-yearly siRNA; ACCLAIM-Lp(a) (17,300 patients) completes ~2029. Class discounted after pelacarsen's Sept 2026 miss; contrarian call.",
+  "why": "Once- or twice-yearly siRNA; ACCLAIM-Lp(a) (17,300 patients) completes ~2029. Class discounted after pelacarsen's 2026 outcomes miss; contrarian call.",
   "price": "Strongly underpriced",
   "conf": "Low",
   "early": "CVOT ~2029"
@@ -234,10 +234,10 @@
   "name": "olpasiran",
   "maker": "Amgen",
   "indication": "Elevated Lp(a), ASCVD",
-  "why": "siRNA with ~95% Lp(a) lowering; OCEAN(a)-Outcomes will test the Lp(a) hypothesis again after HORIZON.",
+  "why": "siRNA with ~95% Lp(a) lowering; OCEAN(a)-Outcomes primary completion slipped to ~Mar 2028 after slower event accrual and the pelacarsen miss.",
   "price": "Fair",
   "conf": "Low",
-  "early": "CVOT data ~2026–27"
+  "early": "CVOT ~2028"
  },
  {
   "rank": 25,
@@ -264,10 +264,10 @@
   "name": "povetacicept",
   "maker": "Vertex",
   "indication": "IgA nephropathy; other B-cell kidney disease",
-  "why": "Dual BAFF/APRIL inhibitor; RAINIER interim supports accelerated filing; best-in-class potential.",
+  "why": "Dual BAFF/APRIL inhibitor; RAINIER interim supported filing. PDUFA extended to 28 Feb 2027.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filing 2026"
+  "early": "PDUFA 28 Feb 2027"
  },
  {
   "rank": 28,
@@ -304,10 +304,10 @@
   "name": "survodutide",
   "maker": "Boehringer Ingelheim / Zealand",
   "indication": "Obesity; MASH",
-  "why": "GLP-1/glucagon dual agonist with a MASH angle; SYNCHRONIZE Ph3 results due.",
+  "why": "GLP-1/glucagon dual agonist with a MASH angle; SYNCHRONIZE Ph3 completed, filing guided for 2027.",
   "price": "Fair",
   "conf": "Med",
-  "early": "Ph3 data 2026–27"
+  "early": "Filing 2027"
  },
  {
   "rank": 32,
@@ -331,33 +331,33 @@
  },
  {
   "rank": 34,
-  "name": "asundexian",
+  "name": "Sunharbo (asundexian)",
   "maker": "Bayer",
   "indication": "Secondary stroke prevention",
-  "why": "Oral factor XIa inhibitor; OCEANIC-STROKE positive (2025). Bleeding-sparing anticoagulation is a large prize.",
+  "why": "Oral factor XIa inhibitor approved 9 Nov 2026 as Sunharbo after OCEANIC-STROKE. Bleeding-sparing anticoagulation is a large prize.",
   "price": "Strongly underpriced",
   "conf": "Med",
-  "early": "Filing 2026"
+  "early": "Approved · launch ramp"
  },
  {
   "rank": 35,
   "name": "milvexian",
   "maker": "Bristol Myers Squibb / Johnson & Johnson",
   "indication": "Atrial fibrillation; secondary stroke",
-  "why": "Oral factor XIa; LIBREXIA-ACS stopped for futility, but AF and stroke trials continue.",
-  "price": "Fair",
+  "why": "Oral factor XIa; LIBREXIA-ACS stopped for futility and LIBREXIA Stroke missed on 14 Dec 2026. AF readout guided for Q1 2027.",
+  "price": "Modestly overpriced",
   "conf": "Low",
-  "early": "Ph3 data 2026–27"
+  "early": "AF data Q1 2027"
  },
  {
   "rank": 36,
   "name": "abelacimab",
   "maker": "Novartis (via Anthos)",
   "indication": "Atrial fibrillation (anticoagulation-unsuitable)",
-  "why": "Monthly factor XI antibody; LILAC-TIMI 76 outcome trial is the catalyst.",
+  "why": "Monthly factor XI antibody; LILAC-TIMI 76 outcome trial is guided for mid-2027.",
   "price": "Fair",
   "conf": "Low",
-  "early": "Ph3 data ~2026–27"
+  "early": "Ph3 data mid-2027"
  },
  {
   "rank": 37,
@@ -444,10 +444,10 @@
   "name": "efruxifermin",
   "maker": "Novo Nordisk (via Akero)",
   "indication": "MASH incl. compensated cirrhosis",
-  "why": "FGF21 analog that reversed cirrhosis fibrosis in Ph2b; SYNCHRONY Ph3. Pairs with semaglutide.",
+  "why": "FGF21 analog that reversed cirrhosis fibrosis in Ph2b; SYNCHRONY histology readout guided for H1 2027. Pairs with semaglutide.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Ph3 · data 2026–27"
+  "early": "Histology H1 2027"
  },
  {
   "rank": 46,
@@ -507,67 +507,67 @@
   "why": "sHTG approval 24 Jun 2026 with an 85% cut in acute pancreatitis; a much larger market than FCS.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Launch 2026"
+  "early": "Launch · sHTG ramp"
  },
  {
   "rank": 52,
-  "name": "bepirovirsen",
+  "name": "Hibsago (bepirovirsen)",
   "maker": "GSK / Ionis",
   "indication": "Chronic hepatitis B (functional cure)",
-  "why": "Antisense oligonucleotide aiming at finite-therapy functional cure; B-Well Ph3 program; hundreds of millions infected.",
-  "price": "Strongly underpriced",
-  "conf": "Low",
-  "early": "Filing ~2026–27"
+  "why": "Antisense oligonucleotide for finite-therapy functional cure of chronic hepatitis B; approved 20 Oct 2026 as Hibsago.",
+  "price": "Modestly underpriced",
+  "conf": "Med",
+  "early": "Approved · launch ramp"
  },
  {
   "rank": 53,
-  "name": "ianalumab",
+  "name": "Khondaya (ianalumab)",
   "maker": "Novartis",
   "indication": "Sjögren's disease; ITP",
-  "why": "First potential disease-modifying Sjögren's drug (BAFF-R); two positive Ph3s.",
+  "why": "First disease-modifying Sjögren's drug (BAFF-R); approved 14 Dec 2026 as Khondaya after two positive Ph3s.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filing 2026"
+  "early": "Approved · launch 2027"
  },
  {
   "rank": 54,
   "name": "Rhapsido (remibrutinib)",
   "maker": "Novartis",
   "indication": "Chronic spontaneous urticaria; MS trials",
-  "why": "Oral BTK inhibitor approved for CSU 2025; MS Ph3 is the bigger long-term option.",
+  "why": "Oral BTK inhibitor approved for CSU 2025; MS Ph3 read out positive in Oct 2026, opening the larger neurology option.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Launch · MS data ~2026–27"
+  "early": "CSU launch · MS filing ahead"
  },
  {
   "rank": 55,
   "name": "fenebrutinib",
   "maker": "Roche",
   "indication": "Relapsing and primary progressive MS",
-  "why": "Reversible BTK inhibitor; positive Ph3 in RMS and PPMS; oral successor to Ocrevus.",
+  "why": "Reversible BTK inhibitor; FDA accepted the RMS/PPMS NDA on 30 Sep 2026 under priority review. Death imbalance and liver signals are the review risks.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filing 2026"
+  "early": "Priority review · decision ~Mar 2027"
  },
  {
   "rank": 56,
-  "name": "giredestrant",
+  "name": "Wilserdly (giredestrant)",
   "maker": "Roche",
   "indication": "ER+ breast cancer",
-  "why": "Oral SERD with positive evERA and adjuvant lidERA ambitions; adjuvant use is the big market.",
+  "why": "Oral SERD approved Nov 2026 as Wilserdly after evERA; adjuvant lidERA remains the larger market.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filing 2026"
+  "early": "Approved · adjuvant pending"
  },
  {
   "rank": 57,
-  "name": "camizestrant",
+  "name": "Etcamah (camizestrant)",
   "maker": "AstraZeneca",
   "indication": "ER+/HER2- breast cancer (ESR1m)",
-  "why": "SERENA-6 switch-on-mutation strategy; ctDNA-guided treatment could become standard.",
+  "why": "SERENA-6 switch-on-mutation strategy approved 4 Sep 2026 as Etcamah; ctDNA-guided treatment could become standard.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Approval 2026"
+  "early": "Approved · launch ramp"
  },
  {
   "rank": 58,
@@ -584,10 +584,10 @@
   "name": "intismeran autogene (mRNA-4157/V940)",
   "maker": "Moderna / Merck & Co.",
   "indication": "Adjuvant melanoma; NSCLC",
-  "why": "Individualised neoantigen mRNA therapy; INTerpath Ph3 data would validate personalised cancer vaccines.",
+  "why": "Individualised neoantigen mRNA therapy; INTerpath-001 Ph3 was positive in Nov 2026, validating personalised cancer vaccines. Filing is the 2027 catalyst.",
   "price": "Modestly underpriced",
-  "conf": "Low",
-  "early": "Ph3 data 2026–27"
+  "conf": "Med",
+  "early": "Ph3 positive · filing 2027"
  },
  {
   "rank": 60,
@@ -714,10 +714,10 @@
   "name": "islatravir + lenacapavir (weekly oral)",
   "maker": "Gilead / Merck & Co.",
   "indication": "HIV treatment",
-  "why": "Once-weekly oral treatment; Ph3 data support filing; extends HIV franchises past Biktarvy LOE.",
+  "why": "Once-weekly oral HIV treatment; Ph3 data supported filing. PDUFA 25 Jul 2027.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filing 2026–27"
+  "early": "PDUFA 25 Jul 2027"
  },
  {
   "rank": 73,
@@ -771,33 +771,33 @@
  },
  {
   "rank": 78,
-  "name": "apitegromab",
+  "name": "Isembyld (apitegromab)",
   "maker": "Scholar Rock",
   "indication": "Spinal muscular atrophy",
-  "why": "Muscle-targeted anti-myostatin; 2025 CRL was manufacturing-site related; resubmission pending.",
+  "why": "Muscle-targeted anti-myostatin; 2025 CRL was manufacturing-site related. Approved 11 Sep 2026 as Isembyld.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Resubmission 2026"
+  "early": "Approved · launch ramp"
  },
  {
   "rank": 79,
   "name": "tozorakimab",
   "maker": "AstraZeneca",
   "indication": "COPD",
-  "why": "Anti-IL-33 with dual mechanism; Ph3 OBERON/TITANIA readouts decide a large COPD opportunity.",
-  "price": "Fair",
-  "conf": "Low",
-  "early": "Ph3 data 2026–27"
+  "why": "Anti-IL-33 with dual mechanism; OBERON/TITANIA Ph3 readouts were positive. PDUFA guided for Q1 2027.",
+  "price": "Modestly underpriced",
+  "conf": "Med",
+  "early": "PDUFA Q1 2027"
  },
  {
   "rank": 80,
   "name": "Leqvio (inclisiran)",
   "maker": "Novartis",
   "indication": "Hypercholesterolemia",
-  "why": "Twice-yearly LDL siRNA; ORION-4 and VICTORION outcomes data due.",
-  "price": "Fair",
+  "why": "Twice-yearly LDL siRNA; ORION-4 topline was positive on 23 Nov 2026, supporting outcomes use beyond LDL lowering.",
+  "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "CVOT data 2026"
+  "early": "ORION-4 positive · label expansion"
  },
  {
   "rank": 81,
@@ -851,23 +851,23 @@
  },
  {
   "rank": 86,
-  "name": "tavapadon",
+  "name": "Juvmo (tavapadon)",
   "maker": "AbbVie",
   "indication": "Parkinson's disease",
-  "why": "Once-daily D1/D5 partial agonist; filed 2025; motor fluctuations without classic dopamine side effects.",
+  "why": "Once-daily D1/D5 partial agonist approved 25 Sep 2026 as Juvmo; motor fluctuations without classic dopamine side effects.",
   "price": "Fair",
   "conf": "Med",
-  "early": "Approval 2026"
+  "early": "Approved · launch ramp"
  },
  {
   "rank": 87,
   "name": "COMP360 (psilocybin)",
   "maker": "Compass Pathways",
   "indication": "Treatment-resistant depression",
-  "why": "Ph3 COMP005 positive; COMP006 data key; would be the first approved psychedelic therapy.",
+  "why": "Ph3 COMP005/COMP006 supported filing; FDA accepted the COMP360 NDA on 23 Dec 2026. PDUFA 4 Jul 2027; would be the first approved psychedelic therapy.",
   "price": "Fair",
-  "conf": "Low",
-  "early": "Ph3 data 2026"
+  "conf": "Med",
+  "early": "PDUFA 4 Jul 2027"
  },
  {
   "rank": 88,
@@ -904,10 +904,10 @@
   "name": "petrelintide",
   "maker": "Zealand Pharma / Roche",
   "indication": "Obesity",
-  "why": "Long-acting amylin analog designed for better tolerability; Ph2b data 2026.",
+  "why": "Long-acting amylin analog; Ph2b completed and Ph3 started Sep 2026. Tolerability is the differentiation case.",
   "price": "Modestly overpriced",
   "conf": "Low",
-  "early": "Ph2b"
+  "early": "Ph3 started Sep 2026"
  },
  {
   "rank": 92,
@@ -924,10 +924,10 @@
   "name": "Wainua (eplontersen)",
   "maker": "Ionis / AstraZeneca",
   "indication": "ATTR polyneuropathy; ATTR-CM trial",
-  "why": "CARDIO-TTRansform, the largest ATTR-CM outcomes trial, decides the cardiac label.",
-  "price": "Fair",
-  "conf": "Med",
-  "early": "CVOT data ~2026–27"
+  "why": "CARDIO-TTRansform missed its primary endpoint in Aug 2026, so the cardiac outcomes label is no longer the base case.",
+  "price": "Modestly overpriced",
+  "conf": "Low",
+  "early": "CVOT miss Aug 2026"
  },
  {
   "rank": 94,
@@ -954,10 +954,10 @@
   "name": "amlitelimab",
   "maker": "Sanofi",
   "indication": "Atopic dermatitis; asthma",
-  "why": "Anti-OX40L with infrequent dosing; Ph3 efficacy looked modest against Dupixent's bar.",
-  "price": "Fair",
+  "why": "Anti-OX40L; Sanofi discontinued the atopic-dermatitis submission on 24 Jul 2026 after Ph3 efficacy looked modest versus Dupixent.",
+  "price": "Modestly overpriced",
   "conf": "Low",
-  "early": "Ph3 data 2026"
+  "early": "AD filing discontinued Jul 2026"
  },
  {
   "rank": 97,
@@ -994,10 +994,10 @@
   "name": "nexiguran ziclumeran (nex-z, NTLA-2001)",
   "maker": "Intellia / Regeneron",
   "indication": "ATTR cardiomyopathy",
-  "why": "One-time in vivo CRISPR knockout of TTR; MAGNITUDE paused after a 2025 liver safety event; platform bellwether.",
+  "why": "One-time in vivo CRISPR knockout of TTR; MAGNITUDE hold was lifted and Ph3 is ongoing. Platform bellwether with residual safety watch.",
   "price": "Fair",
   "conf": "Low",
-  "early": "Ph3 on hold"
+  "early": "Ph3 ongoing"
  },
  {
   "rank": 101,
@@ -1141,13 +1141,13 @@
  },
  {
   "rank": 115,
-  "name": "zidesamtinib (NVL-520)",
-  "maker": "Nuvalent",
+  "name": "Jideytro (zidesamtinib)",
+  "maker": "GSK (via Nuvalent)",
   "indication": "ROS1 lung cancer",
-  "why": "Brain-penetrant ROS1; filed 2025",
+  "why": "Brain-penetrant ROS1 inhibitor approved 22 Jul 2026 as Jideytro; Nuvalent was acquired by GSK.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filed"
+  "early": "Approved"
  },
  {
   "rank": 116,
@@ -1221,13 +1221,13 @@
  },
  {
   "rank": 123,
-  "name": "rusfertide",
+  "name": "Mimrylo (rusfertide)",
   "maker": "Takeda / Protagonist",
   "indication": "Polycythemia vera",
-  "why": "Hepcidin mimetic with Ph3 win",
+  "why": "First-in-class hepcidin mimetic approved 28 Aug 2026 as Mimrylo for polycythemia vera.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filed"
+  "early": "Approved"
  },
  {
   "rank": 124,
@@ -1394,10 +1394,10 @@
   "name": "obefazimod",
   "maker": "Abivax",
   "indication": "Ulcerative colitis",
-  "why": "miR-124 enhancer with Ph3 win",
+  "why": "miR-124 enhancer; Abivax submitted the UC NDA on 23 Dec 2026 after positive ABTECT Ph3s. FDA filing acceptance due ~Feb 2027.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Ph3"
+  "early": "NDA submitted 23 Dec 2026"
  },
  {
   "rank": 141,
@@ -1661,13 +1661,13 @@
  },
  {
   "rank": 167,
-  "name": "bezuclastinib",
+  "name": "Ekitna (bezuclastinib)",
   "maker": "Cogent",
   "indication": "GIST, systemic mastocytosis",
-  "why": "KIT inhibitor with Ph3 wins",
+  "why": "KIT inhibitor approved 24 Nov 2026 as Ekitna with sunitinib for imatinib-resistant GIST.",
   "price": "Modestly underpriced",
   "conf": "Med",
-  "early": "Filed"
+  "early": "Approved"
  },
  {
   "rank": 168,
@@ -2084,10 +2084,10 @@
   "name": "pelacarsen",
   "maker": "Novartis / Ionis",
   "indication": "Lp(a)",
-  "why": "First Lp(a) outcome trial readout",
-  "price": "Fair",
-  "conf": "Med",
-  "early": "Ph3"
+  "why": "Lp(a)HORIZON missed in 2026: large Lp(a) lowering did not reduce MACE. Class now waits on olpasiran/lepodisiran.",
+  "price": "Modestly overpriced",
+  "conf": "Low",
+  "early": "Outcomes miss 2026"
  },
  {
   "rank": 210,
@@ -2354,10 +2354,10 @@
   "name": "dapirolizumab pegol",
   "maker": "UCB / Biogen",
   "indication": "Lupus",
-  "why": "CD40L with Ph3 win",
+  "why": "CD40L antibody; PHOENYCS GO Ph3 was positive, confirmatory PHOENYCS FLY runs toward 2028.",
   "price": "Modestly underpriced",
   "conf": "Low",
-  "early": "Ph3"
+  "early": "Confirmatory Ph3 · ~2028"
  },
  {
   "rank": 237,
@@ -2594,10 +2594,10 @@
   "name": "encaleret",
   "maker": "BridgeBio",
   "indication": "ADH1 hypocalcemia",
-  "why": "Calcilytic Ph3 win",
+  "why": "Oral calcilytic; FDA accepted the ADH1 NDA with priority review. PDUFA 8 May 2027.",
   "price": "Modestly underpriced",
   "conf": "Low",
-  "early": "Filed"
+  "early": "PDUFA 8 May 2027"
  },
  {
   "rank": 261,
