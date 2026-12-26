@@ -10,7 +10,7 @@ Applied on project `xvjqxjakckkbfsdrntwk`, in this order:
 service role, `casino_settlements`, `casino_house_pnl`),
 `2026-10-07-casino-salon-tables.sql`, `2026-10-07-casino-salon-arcade.sql`,
 and `2026-12-09-casino-salon-trigger-lockdown.sql`. Signed-in real-chain bets
-resolve through `/api/casino/session`. Salon tables are play-money house chips
+resolve through the TenX Casino session API. Salon tables are play-money house chips
 kept on the table row; they never touch the balance ledger. Re-running the
 salon-tables file after the arcade file resets `salon_spin` / `salon_bet` to
 the classic versions, so re-run the arcade file afterwards.
