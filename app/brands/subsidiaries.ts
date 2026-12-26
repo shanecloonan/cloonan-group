@@ -24,6 +24,11 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     site: "www.vecey.com",
   },
   {
+    name: "Aerdale",
+    desc: "U.S. Drone Technologies.",
+    site: "www.aerdale.com",
+  },
+  {
     name: "AI Backing",
     desc: "The #1 source of AI funding in North America.",
     site: "www.aibacking.com",
