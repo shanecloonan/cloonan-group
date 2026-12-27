@@ -80,6 +80,18 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     desc: "USD Bill.",
     site: "www.usdbill.com",
   },
+  {
+    name: "Dap Games",
+    desc: "Pass-and-play mobile games and a first-person shooter.",
+  },
+  {
+    name: "Rating Match",
+    desc: "Live videos, looksmatched dating.",
+  },
+  {
+    name: "Pittford",
+    desc: "Pittford.",
+  },
 ];
 
 export function subsidiaryUrl(seed: SubsidiarySeed) {
@@ -88,20 +100,29 @@ export function subsidiaryUrl(seed: SubsidiarySeed) {
 }
 
 /**
- * The ten operating projects. Matched case-insensitively against the
+ * The nineteen operating projects. Matched case-insensitively against the
  * brand name with spaces removed, or the .com domain stem.
  */
 const PROJECT_KEYS = new Set([
   "antlergear",
   "globesheet",
-  "tvnnews",
-  "tenxcasino",
-  "witresearch",
-  "pfpchain",
-  "stockfud",
-  "daily2x",
+  "vecey",
+  "aerdale",
+  "deltamorph",
   "everyonesinfo",
+  "aibacking",
+  "daily2x",
+  "pfpchain",
+  "tvnnews",
+  "saintholland",
+  "stockfud",
+  "witresearch",
+  "tenxcasino",
+  "axdefense",
   "usdbill",
+  "dapgames",
+  "ratingmatch",
+  "pittford",
 ]);
 
 function listingKey(value: string) {

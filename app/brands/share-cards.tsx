@@ -35,6 +35,9 @@ const SHARE_IMAGE: Record<string, string> = {
   Daeland: "/brands/share/daeland.png",
   "AX Defense": "/brands/share/axdefense.png",
   "USD Bill": "/brands/share/usdbill.jpg",
+  "Dap Games": "/brands/share/dapgames.png",
+  "Rating Match": "/brands/share/ratingmatch.jpg",
+  Pittford: "/brands/share/pittford.jpg",
 };
 
 /** Intrinsic size when the live og:image is not 1200×630. */
@@ -42,6 +45,7 @@ const SHARE_SIZE: Record<string, { width: number; height: number }> = {
   "Antler Gear": { width: 872, height: 516 },
   Deltamorph: { width: 1200, height: 1158 },
   "USD Bill": { width: 1168, height: 784 },
+  "Rating Match": { width: 1408, height: 1408 },
 };
 
 /** Host only: no scheme, no www. */
