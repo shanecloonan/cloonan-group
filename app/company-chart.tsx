@@ -190,7 +190,7 @@ export default function CompanyChart() {
                 MoneyFund.com
               </span>
               <p className="text-brand-400 text-[11px] sm:text-xs leading-relaxed">
-                Protects capital and converts subsidiary profits into Arweave, MONEY, and other high-upside assets. Top-level entity and ultimate
+                Protects capital and converts subsidiary profits into MONEY & other high-upside assets. Top-level entity and ultimate
                 beneficial owner.
               </p>
             </a>
