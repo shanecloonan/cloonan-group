@@ -71,13 +71,6 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
   { name: "File Display", desc: "Internal tooling SaaS platform." },
   { name: "NIL Enterprise", desc: "The name, image, and likeness experts." },
   { name: "ABY Global", desc: "Global holdings and ventures.", site: "www.abyglobal.com" },
-  { name: "Beigefield", desc: "Real Estate Holdings.", site: "www.beigefield.com" },
-  { name: "Salmon Salad", desc: "Salmon Salad.", site: "www.salmonsalad.com" },
-  {
-    name: "BusinessVend",
-    desc: "The world's #1 small business marketplace.",
-    site: "www.businessvend.com",
-  },
   {
     name: "Top Parlays",
     desc: "All the top parlays in one place.",
@@ -85,19 +78,9 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
   },
   { name: "Dakbot", desc: "Dakbot.", site: "www.dakbot.com" },
   {
-    name: "RandomPPL",
-    desc: "Anonymous chat with random strangers.",
-    site: "www.randomppl.com",
-  },
-  {
     name: "Daeland",
     desc: "Territorial Acquisition Initiative.",
     site: "www.daeland.com",
-  },
-  {
-    name: "SDK",
-    desc: "Technology Company.",
-    site: "www.sdktechnology.com",
   },
   {
     name: "AX Defense",
