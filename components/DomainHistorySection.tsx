@@ -80,7 +80,7 @@ export default function DomainHistorySection() {
             <p>
               Kokesh had registered MoneyFund.com on November 14, 1996, making
               it one of the 100,000 oldest domains on the internet. Today there
-              are more than 350 million registered domains.
+              are 411 million registered domains.
             </p>
             <p>
               Charles R. Kokesh was born in Sundance, Wyoming, in 1947, and later
