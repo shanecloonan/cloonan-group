@@ -133,7 +133,7 @@ export default function Home() {
 
         <a
           href="#history"
-          className="mt-10 text-[11px] tracking-[0.18em] uppercase font-semibold text-brand-500 hover:text-gold transition-colors"
+          className="mt-10 text-[11px] tracking-[0.18em] uppercase font-semibold text-brand-300 hover:text-gold transition-colors"
         >
           History
         </a>

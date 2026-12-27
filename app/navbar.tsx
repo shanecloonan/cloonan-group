@@ -17,6 +17,7 @@ const BASE_NAV = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState("");
   const { user, signOut, isAdmin } = useWallet();
 
   const NAV_ITEMS = isAdmin
@@ -27,9 +28,17 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
+
   const isActive = (href: string) => {
-    if (href === "/#history") return false;
-    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+    if (href === "/#history") return pathname === "/" && hash === "#history";
+    if (href === "/") return pathname === "/" && hash !== "#history";
+    return pathname.startsWith(href);
   };
 
   return (
