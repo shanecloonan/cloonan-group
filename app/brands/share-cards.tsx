@@ -21,9 +21,24 @@ const SHARE_IMAGE: Record<string, string> = {
   "TVN News": "/brands/share/tvnnews.jpg",
   "Saint Holland": "/brands/share/saintholland.jpg",
   "Stock FUD": "/brands/share/stockfud.png",
+  THC5: "/brands/share/thc5.png",
+  "4th Capital": "/brands/share/4thcapital.png",
   "Wit Research": "/brands/share/witresearch.png",
+  "KNA Partners": "/brands/share/knapartners.png",
   "TenX Casino": "/brands/share/tenxcasino.png",
+  "File Display": "/brands/share/filedisplay.png",
+  "NIL Enterprise": "/brands/share/nilenterprise.png",
+  "ABY Global": "/brands/share/abyglobal.png",
+  Beigefield: "/brands/share/beigefield.png",
+  "Salmon Salad": "/brands/share/salmonsalad.png",
+  BusinessVend: "/brands/share/businessvend.png",
+  "Top Parlays": "/brands/share/topparlays.png",
+  Dakbot: "/brands/share/dakbot.png",
+  RandomPPL: "/brands/share/randomppl.png",
+  Daeland: "/brands/share/daeland.png",
+  SDK: "/brands/share/sdk.png",
   "AX Defense": "/brands/share/axdefense.png",
+  Pennwater: "/brands/share/pennwater.jpg",
   "USD Bill": "/brands/share/usdbill.jpg",
 };
 
@@ -31,6 +46,7 @@ const SHARE_IMAGE: Record<string, string> = {
 const SHARE_SIZE: Record<string, { width: number; height: number }> = {
   "Antler Gear": { width: 872, height: 516 },
   Deltamorph: { width: 1200, height: 1158 },
+  Pennwater: { width: 1168, height: 784 },
   "USD Bill": { width: 1168, height: 784 },
 };
 
