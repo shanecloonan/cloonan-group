@@ -61,16 +61,9 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
   },
   { name: "THC5", desc: "The new way to get high. High-end laboratory cannabis." },
   { name: "Wit Research", desc: "AI research lab.", site: "www.witresearch.com" },
-  {
-    name: "4th Capital",
-    desc: "We worship money as the one true god.",
-    site: "www.4thcapital.com",
-  },
   { name: "KNA Partners", desc: "Law firm.", site: "www.knapartners.com" },
   { name: "TenX Casino", desc: "Casino and gaming.", site: "www.tenxcasino.com" },
-  { name: "File Display", desc: "Internal tooling SaaS platform." },
   { name: "NIL Enterprise", desc: "The name, image, and likeness experts." },
-  { name: "ABY Global", desc: "Global holdings and ventures.", site: "www.abyglobal.com" },
   {
     name: "Top Parlays",
     desc: "All the top parlays in one place.",

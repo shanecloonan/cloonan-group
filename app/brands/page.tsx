@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function BrandsPage() {
   return (
-    <div className="min-h-screen bg-brand-950 pt-14">
-      <ShareCards />
+    <div className="min-h-screen bg-brand-950">
       <CompanyChart />
+      <ShareCards leadingBorder />
     </div>
   );
 }
