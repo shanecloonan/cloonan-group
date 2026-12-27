@@ -61,7 +61,7 @@ function Portrait() {
           Charles R. Kokesh
         </p>
         <p className="text-[11px] leading-relaxed text-brand-500">
-          Booking photograph, 2013
+          Booking photograph, 2010
         </p>
         <a
           href={ARTICLE_URL}
@@ -183,9 +183,9 @@ export default function DomainHistorySection() {
                 Charles R. &ldquo;Charlie&rdquo; Kokesh.
               </p>
               <p>
-                Kokesh had registered MoneyFund.com on November 14, 1996. That
-                places the name among the early commercial domains of the public
-                web. Today there are more than 350 million registered domains.
+                Kokesh had registered MoneyFund.com on November 14, 1996, making
+                it one of the 100,000 oldest domains on the internet. Today
+                there are more than 350 million registered domains.
               </p>
             </Chapter>
 
