@@ -105,7 +105,7 @@ export function subsidiaryUrl(seed: SubsidiarySeed) {
 }
 
 /**
- * The twenty-one operating projects. Matched case-insensitively against the
+ * The sixteen operating projects. Matched case-insensitively against the
  * brand name with spaces removed, or the .com domain stem.
  */
 const PROJECT_KEYS = new Set([
@@ -115,9 +115,7 @@ const PROJECT_KEYS = new Set([
   "aerdale",
   "deltamorph",
   "statenrichmond",
-  "everyonesinfo",
   "aibacking",
-  "daily2x",
   "pfpchain",
   "tvnnews",
   "saintholland",
@@ -125,11 +123,8 @@ const PROJECT_KEYS = new Set([
   "witresearch",
   "tenxcasino",
   "axdefense",
-  "usdbill",
   "dapgames",
-  "ratingmatch",
   "pittford",
-  "rav",
 ]);
 
 function listingKey(value: string) {
