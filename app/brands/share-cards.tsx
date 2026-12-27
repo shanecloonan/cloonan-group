@@ -31,11 +31,9 @@ const SHARE_IMAGE: Record<string, string> = {
   "KNA Partners": "/brands/share/knapartners.png",
   "TenX Casino": "/brands/share/tenxcasino.png",
   "NIL Enterprise": "/brands/share/nilenterprise.png",
-  "Top Parlays": "/brands/share/topparlays.png",
   Dakbot: "/brands/share/dakbot.png",
   Daeland: "/brands/share/daeland.png",
   "AX Defense": "/brands/share/axdefense.png",
-  Pennwater: "/brands/share/pennwater.jpg",
   "USD Bill": "/brands/share/usdbill.jpg",
 };
 
@@ -43,7 +41,6 @@ const SHARE_IMAGE: Record<string, string> = {
 const SHARE_SIZE: Record<string, { width: number; height: number }> = {
   "Antler Gear": { width: 872, height: 516 },
   Deltamorph: { width: 1200, height: 1158 },
-  Pennwater: { width: 1168, height: 784 },
   "USD Bill": { width: 1168, height: 784 },
 };
 

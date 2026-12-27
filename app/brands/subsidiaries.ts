@@ -64,11 +64,6 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
   { name: "KNA Partners", desc: "Law firm.", site: "www.knapartners.com" },
   { name: "TenX Casino", desc: "Casino and gaming.", site: "www.tenxcasino.com" },
   { name: "NIL Enterprise", desc: "The name, image, and likeness experts." },
-  {
-    name: "Top Parlays",
-    desc: "All the top parlays in one place.",
-    site: "www.topparlays.com",
-  },
   { name: "Dakbot", desc: "Dakbot.", site: "www.dakbot.com" },
   {
     name: "Daeland",
@@ -79,11 +74,6 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     name: "AX Defense",
     desc: "Defense contractor: tactical drones, firearm parts, advanced engineering, and cybersecurity for the US government.",
     site: "www.axdefense.com",
-  },
-  {
-    name: "Pennwater",
-    desc: "Water brand.",
-    site: "www.pennwater.com",
   },
   {
     name: "USD Bill",
