@@ -1342,7 +1342,7 @@ const SEVERITY_COPY: Record<Severity, { label: string; pill: string; ring: strin
 };
 
 /* ================================================================== */
-/*  EMBEDDED WHITEPAPER (rendered at top of /about)                    */
+/*  EMBEDDED WHITEPAPER (rendered at top of /docs)                     */
 /* ================================================================== */
 
 export default function WhitepaperContent() {
