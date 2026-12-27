@@ -38,6 +38,7 @@ const SHARE_IMAGE: Record<string, string> = {
   "Dap Games": "/brands/share/dapgames.png",
   "Rating Match": "/brands/share/ratingmatch.jpg",
   Pittford: "/brands/share/pittford.jpg",
+  RAV: "/brands/share/ravtv.png",
 };
 
 /** Intrinsic size when the live og:image is not 1200×630. */
