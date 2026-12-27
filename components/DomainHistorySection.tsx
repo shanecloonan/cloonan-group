@@ -52,12 +52,8 @@ export default function DomainHistorySection() {
         </h2>
         <div className="mx-auto mt-5 w-12 h-px bg-gold/40" />
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-[188px_minmax(0,1fr)] gap-10 lg:gap-14">
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <Portrait />
-          </aside>
-
-          <div className="mx-auto max-w-[40rem] space-y-6 text-[16px] sm:text-[17px] text-brand-300 leading-[1.85]">
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[188px_minmax(0,1fr)] lg:gap-x-14 lg:gap-y-6">
+          <div className="mx-auto max-w-[40rem] text-[16px] sm:text-[17px] text-brand-300 leading-[1.85] lg:col-start-2 lg:row-start-1">
             <p>
               On April 22, 2024, Shane Cloonan bought{" "}
               <span className="text-brand-100">MoneyFund.com</span> for $5,000
@@ -66,6 +62,13 @@ export default function DomainHistorySection() {
               address and phone number belonging to the previous owner, Charles
               R. &ldquo;Charlie&rdquo; Kokesh.
             </p>
+          </div>
+
+          <aside className="lg:col-start-1 lg:row-start-2 lg:sticky lg:top-24 lg:self-start">
+            <Portrait />
+          </aside>
+
+          <div className="mx-auto max-w-[40rem] space-y-6 text-[16px] sm:text-[17px] text-brand-300 leading-[1.85] lg:col-start-2 lg:row-start-2">
             <p>
               Kokesh had registered MoneyFund.com on November 14, 1996, making
               it one of the oldest domains on the internet.
