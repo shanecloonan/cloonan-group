@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-
-const AboutApp = dynamic(() => import("./about-app"));
+import CompanyChart from "../company-chart";
 
 export const metadata: Metadata = {
-  title: "MoneyFund Whitepaper",
+  title: "About | MoneyFund",
   description:
-    "MoneyFund whitepaper — tri-layer launchpad, fee structure, contract details, and FAQ.",
-  robots: { index: false, follow: false },
+    "MoneyFund entity structure — vault, nexus, and projects.",
 };
 
 export default function AboutPage() {
-  return <AboutApp />;
+  return (
+    <div className="min-h-screen bg-brand-950">
+      <CompanyChart />
+    </div>
+  );
 }

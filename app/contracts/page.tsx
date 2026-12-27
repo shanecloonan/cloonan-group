@@ -293,6 +293,23 @@ export default function ContractsPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        {/* Docs CTA */}
+        <div className="mt-6 rounded-2xl border border-brand-800/60 bg-brand-950 px-6 py-6 text-center">
+          <p className="text-lg sm:text-xl font-bold text-brand-100 mb-1">
+            Docs
+          </p>
+          <p className="text-xs text-brand-500 mb-4">
+            Whitepaper, fee structure, contract details, and FAQ
+          </p>
+          <Link
+            href="/docs"
+            className="inline-flex items-center gap-2 bg-gold/15 text-gold font-semibold text-sm px-6 py-2.5 rounded-lg border border-gold/25 hover:bg-gold/25 transition-all"
+          >
+            Read Docs
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </div>
   );

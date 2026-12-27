@@ -74,18 +74,13 @@ function ShareSection({
   id,
   heading,
   cards,
-  bordered = false,
 }: {
   id: string;
   heading: string;
   cards: ShareCard[];
-  bordered?: boolean;
 }) {
   return (
-    <section
-      id={id}
-      className={`relative bg-brand-950 ${bordered ? "border-t border-brand-800" : ""}`}
-    >
+    <section id={id} className="relative bg-brand-950">
       <div className="relative px-5 sm:px-8 pt-12 pb-6 sm:pt-16 sm:pb-8">
         <div className="absolute inset-0 bg-gradient-to-b from-forest/20 to-transparent" />
         <div className="relative z-10 max-w-3xl mx-auto text-center">
@@ -108,19 +103,13 @@ function ShareSection({
   );
 }
 
-export default function ShareCards({
-  leadingBorder = false,
-}: {
-  /** Divider above Projects when this block follows another section. */
-  leadingBorder?: boolean;
-}) {
+export default function ShareCards() {
   return (
     <>
       <ShareSection
         id="projects"
         heading="Projects"
         cards={PROJECT_CARDS}
-        bordered={leadingBorder}
       />
       <section
         id="brands"
