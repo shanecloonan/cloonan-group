@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MoneyFundLogo from "./money-fund-logo";
+import WhatWeDo from "./what-we-do";
 
 export const metadata: Metadata = {
   title: "MoneyFund | The World's Biggest Hedge Fun",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative flex flex-col items-center justify-center overflow-hidden min-h-[calc(100vh-56px)]">
+    <>
+      <div className="relative flex flex-col items-center justify-center overflow-hidden min-h-[calc(100vh-56px)]">
       {/*
         Banknote paper stack — each layer is intentionally subtle so the
         hero artwork/text stays the focal point. Layering from bottom up:
@@ -129,6 +131,8 @@ export default function Home() {
           The World&rsquo;s Biggest Hedge Fun
         </p>
       </div>
-    </div>
+      </div>
+      <WhatWeDo />
+    </>
   );
 }
