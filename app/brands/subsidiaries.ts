@@ -71,13 +71,6 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
   { name: "File Display", desc: "Internal tooling SaaS platform." },
   { name: "NIL Enterprise", desc: "The name, image, and likeness experts." },
   { name: "ABY Global", desc: "Global holdings and ventures.", site: "www.abyglobal.com" },
-  { name: "Beigefield", desc: "Real Estate Holdings.", site: "www.beigefield.com" },
-  { name: "Salmon Salad", desc: "Salmon Salad.", site: "www.salmonsalad.com" },
-  {
-    name: "BusinessVend",
-    desc: "The world's #1 small business marketplace.",
-    site: "www.businessvend.com",
-  },
   {
     name: "Top Parlays",
     desc: "All the top parlays in one place.",
@@ -85,19 +78,9 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
   },
   { name: "Dakbot", desc: "Dakbot.", site: "www.dakbot.com" },
   {
-    name: "RandomPPL",
-    desc: "Anonymous chat with random strangers.",
-    site: "www.randomppl.com",
-  },
-  {
     name: "Daeland",
     desc: "Territorial Acquisition Initiative.",
     site: "www.daeland.com",
-  },
-  {
-    name: "SDK",
-    desc: "Technology Company.",
-    site: "www.sdktechnology.com",
   },
   {
     name: "AX Defense",
@@ -120,3 +103,34 @@ export function subsidiaryUrl(seed: SubsidiarySeed) {
   if (seed.unlinked) return undefined;
   return `https://${(seed.site ?? comDomain(seed.name)).toLowerCase()}`;
 }
+
+/**
+ * The ten operating projects. Matched case-insensitively against the
+ * brand name with spaces removed, or the .com domain stem.
+ */
+const PROJECT_KEYS = new Set([
+  "antlergear",
+  "globesheet",
+  "tvnnews",
+  "tenxcasino",
+  "witresearch",
+  "pfpchain",
+  "stockfud",
+  "daily2x",
+  "everyonesinfo",
+  "usdbill",
+]);
+
+function listingKey(value: string) {
+  return value.replace(/\s+/g, "").replace(/\.com$/i, "").toLowerCase();
+}
+
+export function isProject(seed: SubsidiarySeed) {
+  return (
+    PROJECT_KEYS.has(listingKey(seed.name)) ||
+    PROJECT_KEYS.has(listingKey(comDomain(seed.name)))
+  );
+}
+
+export const PROJECT_SEED = SUBSIDIARY_SEED.filter(isProject);
+export const BRAND_SEED = SUBSIDIARY_SEED.filter((seed) => !isProject(seed));
