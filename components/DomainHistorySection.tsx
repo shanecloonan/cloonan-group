@@ -113,13 +113,6 @@ export default function DomainHistorySection() {
               Adam Kokesh.
             </p>
             <p>
-              In June 2010, after a foreclosure and a water-rights dispute over
-              the horse park&rsquo;s Hagerman Well, Kokesh was briefly arrested
-              on South Polo Drive for refusing to move vehicles that blocked
-              access to the well. That arrest produced the June 25, 2010 Santa
-              Fe County booking photo shown here.
-            </p>
-            <p>
               In May 2013, a federal grand jury in Pensacola, Florida indicted
               him under the Endangered Species Act and the Lacey Act over two
               African elephant tusks he had legally imported from Namibia and

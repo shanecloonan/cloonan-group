@@ -130,13 +130,6 @@ export default function Home() {
         <p className="text-base sm:text-lg md:text-lg lg:text-xl font-light tracking-[0.05em] text-brand-400 max-w-2xl leading-relaxed">
           The World&rsquo;s Biggest Hedge Fun
         </p>
-
-        <a
-          href="#history"
-          className="mt-10 text-[11px] tracking-[0.18em] uppercase font-semibold text-brand-300 hover:text-gold transition-colors"
-        >
-          History
-        </a>
       </div>
       </div>
 
