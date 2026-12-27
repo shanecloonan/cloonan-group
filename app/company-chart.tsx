@@ -224,7 +224,7 @@ export default function CompanyChart() {
           </div>
 
           {/* Level 3: Projects */}
-          <div className="max-w-6xl mx-auto mt-1.5 sm:mt-2 grid grid-cols-2 md:grid-cols-5 auto-rows-fr gap-2">
+          <div className="max-w-6xl mx-auto mt-1.5 sm:mt-2 grid grid-cols-2 md:grid-cols-4 auto-rows-fr gap-2">
             {PROJECTS.map((s) => (
               <SubsidiaryCard key={s.name} s={s} />
             ))}
