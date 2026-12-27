@@ -61,7 +61,7 @@ function Portrait() {
           Charles R. Kokesh
         </p>
         <p className="text-[11px] leading-relaxed text-brand-500">
-          Booking photograph, 2010
+          Santa Fe County booking photo, June 2010
         </p>
         <a
           href={ARTICLE_URL}
@@ -189,7 +189,7 @@ export default function DomainHistorySection() {
               </p>
             </Chapter>
 
-            <Chapter kicker="1947–1996" title="Charles R. Kokesh">
+            <Chapter kicker="1947–2009" title="Charles R. Kokesh">
               <p>
                 Charles R. Kokesh was born in Sundance, Wyoming, in 1947, and
                 later lived in New Mexico. He earned an MBA from Harvard
@@ -214,9 +214,40 @@ export default function DomainHistorySection() {
                 ))}
               </ul>
               <p>
-                Outside finance, he was an avid big-game hunter who traveled to
-                Africa and Argentina, and a longtime polo player. He is the
-                father of libertarian podcaster Adam Kokesh.
+                In 1997 he moved to Santa Fe. In January 1998, Technology Funding
+                launched a $100 million Venture Capital Fund VI, offered
+                exclusively to individual investors over the internet. Kokesh
+                called the web &ldquo;the great equalizer&rdquo; for retail
+                venture capital.
+              </p>
+              <p>
+                He bought the 35-acre Santa Fe Horse Park and Polo Club, and
+                later served as CEO of Dakota Arms, the Sturgis, South Dakota
+                rifle maker, which he sold to Remington in 2009. Outside finance,
+                he was an avid big-game hunter who traveled to Africa and
+                Argentina, and a longtime polo player. He is the father of
+                libertarian podcaster Adam Kokesh.
+              </p>
+            </Chapter>
+
+            <Chapter
+              kicker="2010–2013"
+              title="The well arrest and the tusk trial"
+            >
+              <p>
+                In June 2010, after a foreclosure and a water-rights dispute over
+                the horse park&rsquo;s Hagerman Well, Kokesh was briefly arrested
+                on South Polo Drive for refusing to move vehicles that blocked
+                access to the well. That arrest produced the June 25, 2010 Santa
+                Fe County booking photo shown here.
+              </p>
+              <p>
+                In May 2013, a federal grand jury in Pensacola, Florida indicted
+                him under the Endangered Species Act and the Lacey Act over two
+                African elephant tusks he had legally imported from Namibia and
+                allegedly traded to a Florida buyer for $8,100 in cash and guns.
+                In November 2013, U.S. District Judge Roger Vinson granted a
+                directed judgment of acquittal on all counts.
               </p>
             </Chapter>
 
@@ -230,8 +261,10 @@ export default function DomainHistorySection() {
                 SEC.
               </p>
               <p>
-                The SEC sued in 2009. After trial, a jury found him civilly
-                liable. The initial judgment was roughly $55 million.
+                The SEC sued in 2009, in the first enforcement action the agency
+                had brought in New Mexico. After a five-day jury trial, a jury
+                found him civilly liable. In March 2015 the court entered a
+                $55.36 million final judgment.
               </p>
             </Chapter>
 
@@ -250,12 +283,21 @@ export default function DomainHistorySection() {
                 overreaching with unbounded disgorgement remedies.
               </p>
               <p>
-                In a unanimous 2017 decision, the Court held that SEC
-                disgorgement operates as a penalty subject to a five-year
-                statute of limitations. That ruling capped the SEC&rsquo;s
-                recovery to violations within five years of the suit, reducing
-                Kokesh&rsquo;s disgorgement to roughly $5 million, and
-                permanently reshaped U.S. securities enforcement law.
+                On June 5, 2017, Justice Sonia Sotomayor wrote the unanimous
+                9&ndash;0 opinion in <em>Kokesh v. SEC</em>, 581 U.S. 455. The
+                Court held that SEC disgorgement &ldquo;bears all the hallmarks
+                of a penalty&rdquo; under 28 U.S.C. &sect; 2462, subject to a
+                five-year statute of limitations. That ruling capped the
+                SEC&rsquo;s recovery to violations within five years of the suit,
+                reducing Kokesh&rsquo;s disgorgement to roughly $5 million.
+              </p>
+              <p>
+                Within three years, SEC Chairman Jay Clayton told the Senate
+                that the decision had kept more than $1 billion in disgorgement
+                out of the agency&rsquo;s reach. Congress responded in the 2021
+                National Defense Authorization Act by codifying the SEC&rsquo;s
+                disgorgement authority and extending the window to 10 years for
+                scienter-based fraud.
               </p>
             </Chapter>
 
