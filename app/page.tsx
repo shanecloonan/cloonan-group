@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import DomainHistorySection from "@/components/DomainHistorySection";
 import MoneyFundLogo from "./money-fund-logo";
+import WhatWeDo from "./what-we-do";
 
 export const metadata: Metadata = {
   title: "MoneyFund | The World's Biggest Hedge Fun",
@@ -141,6 +142,7 @@ export default function Home() {
       </div>
 
       <DomainHistorySection />
+      <WhatWeDo />
     </div>
   );
 }
