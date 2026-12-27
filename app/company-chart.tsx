@@ -14,7 +14,8 @@ const SUBSIDIARY_ACCENT = {
 };
 
 const PROJECTS = PROJECT_SEED.map((s) => {
-  const domain = comDomain(s.name);
+  const host = (s.site ?? comDomain(s.name)).toLowerCase();
+  const domain = host.replace(/^www\./, "");
   return {
     ...s,
     ...SUBSIDIARY_ACCENT,
