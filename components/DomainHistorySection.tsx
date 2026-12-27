@@ -25,6 +25,31 @@ function Portrait() {
   );
 }
 
+function FieldPhoto() {
+  return (
+    <figure className="mx-auto w-full max-w-[320px] lg:mx-0 lg:max-w-none">
+      <div className="border border-[rgba(212,168,67,0.28)] bg-[#08140f] p-[6px] shadow-[0_16px_36px_rgba(0,0,0,0.32)]">
+        <Image
+          src="/shane-cloonan-elk.jpg"
+          alt="Shane Cloonan with a bull elk"
+          width={447}
+          height={318}
+          className="block h-auto w-full"
+          sizes="(max-width: 1024px) 320px, 280px"
+        />
+      </div>
+      <figcaption className="mt-3 space-y-1.5 text-center lg:text-left">
+        <p className="text-[13px] font-semibold tracking-wide text-brand-100">
+          Shane Cloonan
+        </p>
+        <p className="text-[11px] leading-relaxed text-brand-500">
+          With a bull elk
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function DomainHistorySection() {
   return (
     <section
@@ -166,6 +191,35 @@ export default function DomainHistorySection() {
               building Money Fund into a broader portfolio of brands and real
               services.
             </p>
+          </div>
+        </div>
+
+        <div className="mt-16 sm:mt-24">
+          <h2 className="text-center font-heading text-2xl sm:text-3xl md:text-[34px] font-semibold tracking-[0.18em] uppercase text-brand-100">
+            Preserving the Legacy
+          </h2>
+          <div className="mx-auto mt-5 w-12 h-px bg-gold/40" />
+
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:items-start lg:gap-x-14">
+            <aside>
+              <FieldPhoto />
+            </aside>
+
+            <div className="mx-auto max-w-[40rem] space-y-6 text-[16px] sm:text-[17px] text-brand-300 leading-[1.85]">
+              <p>
+                By sheer chance, Charles R. Kokesh and Shane Cloonan have a good
+                deal in common. Both are big-game hunters, anti-government
+                academics, and controversial entrepreneurs. The creator of
+                MoneyFund.com and its current owner share similar worldviews in
+                many regards.
+              </p>
+              <p>
+                That overlap makes the continuation of the name a preservation
+                of Kokesh&rsquo;s legacy. The domain now sits with an owner
+                whose outlook, in several respects, resembles the man who first
+                registered it.
+              </p>
+            </div>
           </div>
         </div>
       </div>
