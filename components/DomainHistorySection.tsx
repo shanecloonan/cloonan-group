@@ -207,11 +207,12 @@ export default function DomainHistorySection() {
 
             <div className="mx-auto max-w-[40rem] space-y-6 text-[16px] sm:text-[17px] text-brand-300 leading-[1.85]">
               <p>
-                By sheer chance, Charles R. Kokesh and Shane Cloonan have a good
-                deal in common. Both are big-game hunters, anti-government
-                academics, and controversial entrepreneurs. The creator of
-                MoneyFund.com and its current owner share similar worldviews in
-                many regards.
+                Charles Kokesh passed away peacefully on June 15, 2026, in
+                Cheyenne, Wyoming, at the age of 78. He was born on December 10,
+                1947. By sheer chance, he and Shane Cloonan had a good deal in
+                common. Both were big-game hunters, anti-government academics,
+                and controversial entrepreneurs. The creator of MoneyFund.com
+                and its current owner shared similar worldviews in many regards.
               </p>
               <p>
                 That overlap makes the continuation of the name a preservation
