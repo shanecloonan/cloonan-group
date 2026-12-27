@@ -61,7 +61,7 @@ export default function DomainHistorySection() {
             <p>
               On April 22, 2024, Shane Cloonan bought{" "}
               <span className="text-brand-100">MoneyFund.com</span> for $5,000
-              from an anonymous seller. After the deal closed, he reviewed the
+              from an anonymous seller on Sedo. After the deal closed, he reviewed the
               DNS and registration records. Those records still listed an email
               address and phone number belonging to the previous owner, Charles
               R. &ldquo;Charlie&rdquo; Kokesh.
