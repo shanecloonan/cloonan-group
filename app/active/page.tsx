@@ -22,7 +22,6 @@ const ACTIVE_LINKS: {
   { label: "GlobeSheet.com", host: "globesheet.com", image: "/brands/share/globesheet.png", width: 1200, height: 630 },
   { label: "Daily2x.com", host: "daily2x.com", image: "/brands/share/daily2x.png", width: 1200, height: 630 },
   { label: "PFPchain.com", host: "pfpchain.com", image: "/brands/share/pfpchain.png", width: 1200, height: 630 },
-  { label: "FileDisplay.com", host: "filedisplay.com", image: "/brands/share/filedisplay.png", width: 1200, height: 630 },
   { label: "Saintholland.com", host: "saintholland.com", image: "/brands/share/saintholland.jpg", width: 1200, height: 630 },
   { label: "USDBill.com", host: "usdbill.com", image: "/brands/share/usdbill.jpg", width: 1168, height: 784 },
   { label: "SteakFarms.com", host: "steakfarms.com", image: "/brands/share/steakfarms.jpg", width: 1200, height: 630 },
