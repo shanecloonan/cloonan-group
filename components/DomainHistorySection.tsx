@@ -1,8 +1,5 @@
 import Image from "next/image";
 
-const ARTICLE_URL =
-  "https://www.santafenewmexican.com/news/local_news/charles-kokesh-indicted-over-tusk-sales/article_862448ec-2989-51ed-ad05-08f550207efa.html";
-
 function Portrait() {
   return (
     <figure className="mx-auto w-[188px] lg:mx-0">
@@ -23,14 +20,6 @@ function Portrait() {
         <p className="text-[11px] leading-relaxed text-brand-500">
           Santa Fe County booking photo, June 2010
         </p>
-        <a
-          href={ARTICLE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-[11px] tracking-wide text-gold/80 underline decoration-gold/30 underline-offset-4 hover:text-gold hover:decoration-gold/70 transition-colors"
-        >
-          Santa Fe New Mexican
-        </a>
       </figcaption>
     </figure>
   );
@@ -79,8 +68,7 @@ export default function DomainHistorySection() {
             </p>
             <p>
               Kokesh had registered MoneyFund.com on November 14, 1996, making
-              it one of the 100,000 oldest domains on the internet. Today there
-              are 411 million registered domains.
+              it one of the oldest domains on the internet.
             </p>
             <p>
               Charles R. Kokesh was born in Sundance, Wyoming, in 1947, and later
@@ -88,7 +76,7 @@ export default function DomainHistorySection() {
               a JD from UC Berkeley. He worked internationally for Citibank,
               then served as Chief Financial Officer at Levi Strauss in
               Australia. In 1979 he founded
-              the venture capital firm Technology Funding Inc.
+              the venture capital firm &ldquo;Technology Funding Inc.&rdquo;
             </p>
             <p>
               He owned four venture capital and business development companies
