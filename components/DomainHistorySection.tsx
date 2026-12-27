@@ -85,7 +85,7 @@ export default function DomainHistorySection() {
               from an anonymous seller on Sedo. After the deal closed, he reviewed the
               DNS and registration records. Those records still listed an email
               address and phone number belonging to the previous owner, Charles
-              R. &ldquo;Charlie&rdquo; Kokesh.
+              Kokesh.
             </p>
           </div>
 
