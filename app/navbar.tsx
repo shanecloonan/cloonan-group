@@ -7,6 +7,7 @@ import { useWallet } from "@/lib/wallet-context";
 
 const BASE_NAV = [
   { label: "Home", href: "/" },
+  { label: "History", href: "/#history" },
   { label: "Brands", href: "/brands" },
   { label: "Wallets", href: "/wallets" },
   { label: "Contracts", href: "/contracts" },
@@ -16,6 +17,7 @@ const BASE_NAV = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState("");
   const { user, signOut, isAdmin } = useWallet();
 
   const NAV_ITEMS = isAdmin
@@ -26,8 +28,18 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    if (href === "/#history") return pathname === "/" && hash === "#history";
+    if (href === "/") return pathname === "/" && hash !== "#history";
+    return pathname.startsWith(href);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50">
@@ -109,6 +121,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setOpen(false)}
                 className={`px-4 py-3 text-[11px] tracking-[0.15em] uppercase font-semibold rounded-lg transition-colors ${
                   isActive(item.href)
                     ? "text-gold bg-gold/10"
