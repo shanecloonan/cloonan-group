@@ -104,14 +104,6 @@ export default function DomainHistorySection() {
               Adam Kokesh.
             </p>
             <p>
-              In May 2013, a federal grand jury in Pensacola, Florida indicted
-              him under the Endangered Species Act and the Lacey Act over two
-              African elephant tusks he had legally imported from Namibia and
-              allegedly traded to a Florida buyer for $8,100 in cash and guns.
-              In November 2013, U.S. District Judge Roger Vinson granted a
-              directed judgment of acquittal on all counts.
-            </p>
-            <p>
               Between 1995 and 2009, Kokesh diverted approximately $34.9 million
               from those investor funds, held by roughly 21,000 investors, to
               cover personal expenditures and a lavish lifestyle. He concealed
@@ -120,9 +112,20 @@ export default function DomainHistorySection() {
             </p>
             <p>
               The SEC sued in 2009, in the first enforcement action the agency
-              had brought in New Mexico. After a five-day jury trial, a jury
-              found him civilly liable. In March 2015 the court entered a $55.36
-              million final judgment.
+              had brought in New Mexico.
+            </p>
+            <p>
+              In May 2013, a federal grand jury in Pensacola, Florida indicted
+              him under the Endangered Species Act and the Lacey Act over two
+              African elephant tusks he had legally imported from Namibia and
+              allegedly traded to a Florida buyer for $8,100 in cash and guns.
+              In November 2013, U.S. District Judge Roger Vinson granted a
+              directed judgment of acquittal on all counts.
+            </p>
+            <p>
+              In the SEC case, after a five-day jury trial, a jury found him
+              civilly liable. In March 2015 the court entered a $55.36 million
+              final judgment.
             </p>
             <p>
               The case went to the U.S. Supreme Court. Mark Cuban filed an{" "}

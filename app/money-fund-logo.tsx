@@ -29,10 +29,10 @@ export default function MoneyFundLogo({
       const dir = side === "left" ? -60 : 60;
       const rad = (angle * Math.PI) / 180;
       leaves.push({
-        x: Math.cos(rad) * 82,
-        y: Math.sin(rad) * 82,
+        x: Number((Math.cos(rad) * 82).toFixed(6)),
+        y: Number((Math.sin(rad) * 82).toFixed(6)),
         rot: angle + dir,
-        s,
+        s: Number(s.toFixed(6)),
         alt,
       });
     }
