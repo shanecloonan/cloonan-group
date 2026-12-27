@@ -3,7 +3,7 @@
 import { useRef, useCallback, useState } from "react";
 import { toPng } from "html-to-image";
 import { Download, Loader2 } from "lucide-react";
-import { comDomain, SUBSIDIARY_SEED, subsidiaryUrl } from "./brands/subsidiaries";
+import { comDomain, PROJECT_SEED, subsidiaryUrl } from "./brands/subsidiaries";
 
 /** Single accent shared by every subsidiary card. */
 const SUBSIDIARY_ACCENT = {
@@ -13,7 +13,7 @@ const SUBSIDIARY_ACCENT = {
   tag: "bg-gold/15 text-gold",
 };
 
-const SUBSIDIARIES = SUBSIDIARY_SEED.map((s) => {
+const PROJECTS = PROJECT_SEED.map((s) => {
   const domain = comDomain(s.name);
   return {
     ...s,
@@ -26,13 +26,13 @@ const SUBSIDIARIES = SUBSIDIARY_SEED.map((s) => {
 function SubsidiaryCard({
   s,
 }: {
-  s: (typeof SUBSIDIARIES)[number];
+  s: (typeof PROJECTS)[number];
 }) {
   const className = `relative border ${s.border} ${s.bg} rounded-sm p-2.5 sm:p-4 text-center flex flex-col h-full min-h-[9rem] sm:min-h-[12.5rem] ${s.url ? "transition-all hover:brightness-125 hover:scale-[1.02]" : ""}`;
   const body = (
     <>
       <p className="text-[8px] sm:text-[9px] tracking-[0.15em] uppercase font-semibold text-brand-600 mb-1 sm:mb-1.5">
-        Subsidiary
+        Project
       </p>
       <h4
         className={`font-heading text-sm sm:text-lg font-bold uppercase tracking-wide ${s.accent} mb-1 sm:mb-1.5`}
@@ -148,7 +148,7 @@ export default function CompanyChart() {
           </h2>
           <p className="text-brand-500 text-sm max-w-lg mx-auto mb-5">
             Three-tier holding structure — vault, nexus, and
-            subsidiaries.
+            projects.
           </p>
           <button
             type="button"
@@ -223,9 +223,9 @@ export default function CompanyChart() {
             <FlowConnector />
           </div>
 
-          {/* Level 3: Subsidiaries */}
-          <div className="max-w-6xl mx-auto mt-1.5 sm:mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-fr gap-2">
-            {SUBSIDIARIES.map((s) => (
+          {/* Level 3: Projects */}
+          <div className="max-w-6xl mx-auto mt-1.5 sm:mt-2 grid grid-cols-2 md:grid-cols-5 auto-rows-fr gap-2">
+            {PROJECTS.map((s) => (
               <SubsidiaryCard key={s.name} s={s} />
             ))}
           </div>
