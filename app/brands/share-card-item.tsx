@@ -8,6 +8,8 @@ export type ShareCard = {
   image?: string;
   width: number;
   height: number;
+  /** Fill behind object-contain so non-1200×630 art matches the card frame. */
+  background: string;
 };
 
 function cardIndex(index: number) {
@@ -27,18 +29,20 @@ export default function ShareCardItem({
     <>
       <div className="bg-brand-900/50 p-2.5 sm:p-3">
         {card.image ? (
-          <div className="overflow-hidden rounded-[2px] border border-brand-800 bg-black">
+          <div
+            className="relative aspect-[1200/630] overflow-hidden rounded-[2px] border border-brand-800"
+            style={{ backgroundColor: card.background }}
+          >
             <Image
               src={card.image}
               alt=""
-              width={card.width}
-              height={card.height}
+              fill
               sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-              className="block h-auto w-full"
+              className="object-contain object-center"
             />
           </div>
         ) : (
-          <div className="flex min-h-[10rem] items-center justify-center rounded-[2px] border border-brand-800 px-4 py-10">
+          <div className="flex aspect-[1200/630] items-center justify-center rounded-[2px] border border-brand-800 px-4">
             <p className="font-heading text-lg sm:text-xl font-bold tracking-wide text-gold uppercase">
               {card.name}
             </p>

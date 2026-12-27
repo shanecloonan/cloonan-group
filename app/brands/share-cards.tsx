@@ -41,12 +41,20 @@ const SHARE_IMAGE: Record<string, string> = {
   RAV: "/brands/share/ravtv.png",
 };
 
-/** Intrinsic size when the live og:image is not 1200×630. */
-const SHARE_SIZE: Record<string, { width: number; height: number }> = {
-  "Antler Gear": { width: 872, height: 516 },
-  Deltamorph: { width: 1200, height: 1158 },
-  "USD Bill": { width: 1168, height: 784 },
-  "Rating Match": { width: 1408, height: 1408 },
+const SHARE_FRAME = { width: 1200, height: 630 } as const;
+
+/**
+ * Intrinsic size when the live og:image is not 1200×630, plus a fill that
+ * matches each asset's edge so object-contain letterboxing stays seamless.
+ */
+const SHARE_SIZE: Record<
+  string,
+  { width: number; height: number; background: string }
+> = {
+  "Antler Gear": { width: 872, height: 516, background: "#37281d" },
+  Deltamorph: { width: 1200, height: 1158, background: "#efeee9" },
+  "USD Bill": { width: 1168, height: 784, background: "#ffffff" },
+  "Rating Match": { width: 1408, height: 1408, background: "#ffffff" },
 };
 
 /** Host only: no scheme, no www. */
@@ -59,7 +67,10 @@ export type { ShareCard };
 function toShareCard(seed: SubsidiarySeed): ShareCard {
   const url = subsidiaryUrl(seed);
   const host = (seed.site ?? comDomain(seed.name)).toLowerCase();
-  const size = SHARE_SIZE[seed.name] ?? { width: 1200, height: 630 };
+  const size = SHARE_SIZE[seed.name] ?? {
+    ...SHARE_FRAME,
+    background: "#000000",
+  };
   return {
     name: seed.name,
     domain: url ? bareDomain(url) : bareDomain(host),
