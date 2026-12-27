@@ -100,7 +100,7 @@ export function subsidiaryUrl(seed: SubsidiarySeed) {
 }
 
 /**
- * The nineteen operating projects. Matched case-insensitively against the
+ * The twenty operating projects. Matched case-insensitively against the
  * brand name with spaces removed, or the .com domain stem.
  */
 const PROJECT_KEYS = new Set([
@@ -109,6 +109,7 @@ const PROJECT_KEYS = new Set([
   "vecey",
   "aerdale",
   "deltamorph",
+  "statenrichmond",
   "everyonesinfo",
   "aibacking",
   "daily2x",
