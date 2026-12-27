@@ -99,10 +99,10 @@ function ShareSection({
       </div>
 
       <div className="px-5 sm:px-8 pb-16 sm:pb-24">
-        <ul className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {cards.map((card) => (
+        <ul className="max-w-6xl mx-auto grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-5">
+          {cards.map((card, index) => (
             <li key={card.name} className="min-w-0">
-              <ShareCardItem card={card} />
+              <ShareCardItem card={card} index={index} />
             </li>
           ))}
         </ul>
