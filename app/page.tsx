@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import DomainHistorySection from "@/components/DomainHistorySection";
 import MoneyFundLogo from "./money-fund-logo";
 
 export const metadata: Metadata = {
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative flex flex-col items-center justify-center overflow-hidden min-h-[calc(100vh-56px)]">
+    <div className="relative">
+      <div className="relative flex flex-col items-center justify-center overflow-hidden min-h-[calc(100vh-56px)]">
       {/*
         Banknote paper stack — each layer is intentionally subtle so the
         hero artwork/text stays the focal point. Layering from bottom up:
@@ -128,7 +130,17 @@ export default function Home() {
         <p className="text-base sm:text-lg md:text-lg lg:text-xl font-light tracking-[0.05em] text-brand-400 max-w-2xl leading-relaxed">
           The World&rsquo;s Biggest Hedge Fun
         </p>
+
+        <a
+          href="#history"
+          className="mt-10 text-[11px] tracking-[0.18em] uppercase font-semibold text-brand-500 hover:text-gold transition-colors"
+        >
+          History
+        </a>
       </div>
+      </div>
+
+      <DomainHistorySection />
     </div>
   );
 }
