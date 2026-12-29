@@ -39,6 +39,7 @@ const SHARE_IMAGE: Record<string, string> = {
   "Rating Match": "/brands/share/ratingmatch.jpg",
   Pittford: "/brands/share/pittford.jpg",
   RAV: "/brands/share/ravtv.png",
+  Vandeburg: "/brands/share/vandeburg.jpg",
 };
 
 const SHARE_FRAME = { width: 1200, height: 630 } as const;
@@ -80,10 +81,10 @@ function toShareCard(seed: SubsidiarySeed): ShareCard {
   };
 }
 
-/** Live project share cards, in seed order. */
+/** Brands shown in the visible top group, in seed order. */
 export const PROJECT_CARDS = PROJECT_SEED.map(toShareCard);
 
-/** Live brand share cards, in seed order. */
+/** Brands shown in the expandable more-brands section, in seed order. */
 export const BRAND_CARDS = BRAND_SEED.map(toShareCard);
 
 function ShareSection({
@@ -109,7 +110,7 @@ function ShareSection({
       <div className="px-5 sm:px-8 pb-16 sm:pb-24">
         <ul className="max-w-6xl mx-auto grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-5">
           {cards.map((card, index) => (
-            <li key={card.name} className="min-w-0">
+            <li key={card.domain} className="min-w-0">
               <ShareCardItem card={card} index={index} />
             </li>
           ))}
@@ -119,27 +120,22 @@ function ShareSection({
   );
 }
 
-export default function ShareCards() {
+export default function ShareCards({
+  addedTop = [],
+  addedMore = [],
+}: {
+  addedTop?: ShareCard[];
+  addedMore?: ShareCard[];
+}) {
   return (
     <>
       <ShareSection
-        id="projects"
-        heading="Projects"
-        cards={PROJECT_CARDS}
-      />
-      <section
         id="brands"
-        className="relative bg-brand-950 border-t border-brand-800"
-      >
-        <div className="relative px-5 sm:px-8 pt-12 pb-4 sm:pt-16 sm:pb-5">
-          <div className="absolute inset-0 bg-gradient-to-b from-forest/20 to-transparent" />
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <h2 className="font-heading text-lg sm:text-xl md:text-2xl font-bold tracking-tight uppercase mb-3 text-brand-200">
-              Brands
-            </h2>
-          </div>
-        </div>
-        <BrandsDisclosure cards={BRAND_CARDS} />
+        heading="Brands"
+        cards={[...PROJECT_CARDS, ...addedTop]}
+      />
+      <section className="relative bg-brand-950 border-t border-brand-800">
+        <BrandsDisclosure cards={[...BRAND_CARDS, ...addedMore]} />
       </section>
     </>
   );

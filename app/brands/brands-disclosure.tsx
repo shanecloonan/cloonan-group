@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import ShareCardItem, { type ShareCard } from "./share-card-item";
+import AddBrandForm from "./add-brand-form";
 
 export default function BrandsDisclosure({ cards }: { cards: ShareCard[] }) {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export default function BrandsDisclosure({ cards }: { cards: ShareCard[] }) {
             onClick={() => setOpen((value) => !value)}
             className="inline-flex items-center gap-2 border border-brand-700 hover:border-gold/40 text-brand-300 hover:text-gold px-5 py-2.5 text-[11px] tracking-[0.12em] uppercase font-semibold transition-colors focus-visible:outline-none focus-visible:border-gold/60 focus-visible:text-gold"
           >
-            {open ? "Hide brands" : `View all brands (${cards.length})`}
+            {open ? "Show fewer brands" : "See more brands"}
             <ChevronDown
               className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`}
               aria-hidden="true"
@@ -36,13 +37,16 @@ export default function BrandsDisclosure({ cards }: { cards: ShareCard[] }) {
         className={open ? "px-5 sm:px-8 pb-16 sm:pb-24" : undefined}
       >
         {open ? (
-          <ul className="max-w-6xl mx-auto grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-5">
-            {cards.map((card, index) => (
-              <li key={card.name} className="min-w-0">
-                <ShareCardItem card={card} index={index} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="max-w-6xl mx-auto grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-5">
+              {cards.map((card, index) => (
+                <li key={card.domain} className="min-w-0">
+                  <ShareCardItem card={card} index={index} />
+                </li>
+              ))}
+            </ul>
+            <AddBrandForm />
+          </>
         ) : null}
       </div>
     </>
