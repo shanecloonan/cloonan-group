@@ -183,13 +183,6 @@ export default function DefiPage() {
   return (
     <div className="min-h-screen bg-brand-950 px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-100">
-            MoneyFund DeFi
-          </h1>
-          <div className="mx-auto mt-3 w-12 h-px bg-gold/30" />
-        </div>
-
         {/* Wallets CTA */}
         <div className="mb-6 rounded-2xl border border-brand-800/60 bg-brand-950 px-6 py-6 text-center">
           <p className="text-lg sm:text-xl font-bold text-brand-100 mb-1">
