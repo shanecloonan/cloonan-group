@@ -97,6 +97,10 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     desc: "Watch videos and listen to tracks on RAV.",
     site: "ravtv.com",
   },
+  {
+    name: "Vandeburg",
+    desc: "Of the Fortress.",
+  },
 ];
 
 export function subsidiaryUrl(seed: SubsidiarySeed) {
@@ -105,8 +109,8 @@ export function subsidiaryUrl(seed: SubsidiarySeed) {
 }
 
 /**
- * The sixteen operating projects. Matched case-insensitively against the
- * brand name with spaces removed, or the .com domain stem.
+ * Brands shown in the visible top group on /brands. Matched case-insensitively
+ * against the brand name with spaces removed, or the .com domain stem.
  */
 const PROJECT_KEYS = new Set([
   "antlergear",
@@ -125,6 +129,7 @@ const PROJECT_KEYS = new Set([
   "axdefense",
   "dapgames",
   "pittford",
+  "vandeburg",
 ]);
 
 function listingKey(value: string) {
