@@ -7,6 +7,7 @@ import {
 } from "./subsidiaries";
 import BrandsDisclosure from "./brands-disclosure";
 import ShareCardItem, { type ShareCard } from "./share-card-item";
+import type { BrandPlacementChoice } from "@/lib/brand-listings";
 
 /**
  * Local copies of each live listing's og:image.
@@ -121,21 +122,19 @@ function ShareSection({
 }
 
 export default function ShareCards({
-  addedTop = [],
-  addedMore = [],
+  topCards = PROJECT_CARDS,
+  moreCards = BRAND_CARDS,
+  choices = [],
 }: {
-  addedTop?: ShareCard[];
-  addedMore?: ShareCard[];
+  topCards?: ShareCard[];
+  moreCards?: ShareCard[];
+  choices?: BrandPlacementChoice[];
 }) {
   return (
     <>
-      <ShareSection
-        id="brands"
-        heading="Brands"
-        cards={[...PROJECT_CARDS, ...addedTop]}
-      />
+      <ShareSection id="brands" heading="Brands" cards={topCards} />
       <section className="relative bg-brand-950 border-t border-brand-800">
-        <BrandsDisclosure cards={[...BRAND_CARDS, ...addedMore]} />
+        <BrandsDisclosure cards={moreCards} choices={choices} />
       </section>
     </>
   );

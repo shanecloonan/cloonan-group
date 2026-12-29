@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { loadAddedBrandCards } from "@/lib/brand-listings";
-import ShareCards from "./share-cards";
+import { loadBrandPage } from "@/lib/brand-listings";
+import ShareCards, { BRAND_CARDS, PROJECT_CARDS } from "./share-cards";
 
 export const dynamic = "force-dynamic";
 
@@ -10,10 +10,14 @@ export const metadata: Metadata = {
 };
 
 export default async function BrandsPage() {
-  const added = await loadAddedBrandCards();
+  const page = await loadBrandPage(PROJECT_CARDS, BRAND_CARDS);
   return (
     <div className="min-h-screen bg-brand-950">
-      <ShareCards addedTop={added.top} addedMore={added.more} />
+      <ShareCards
+        topCards={page.top}
+        moreCards={page.more}
+        choices={page.choices}
+      />
     </div>
   );
 }
