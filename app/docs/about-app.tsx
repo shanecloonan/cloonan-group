@@ -393,8 +393,8 @@ const GETTING_STARTED_STEPS: {
   {
     step: 5,
     title: "Explore the Platform",
-    description: "Deploy smart contracts from the Contracts page, upload files permanently with PermaWrite, browse the permaweb through the Gateway, or use the Multiswap for batch token operations.",
-    link: { label: "Contracts", href: "/contracts" },
+    description: "Deploy smart contracts from the DeFi page, upload files permanently with PermaWrite, browse the permaweb through the Gateway, or use the Multiswap for batch token operations.",
+    link: { label: "DeFi", href: "/defi" },
   },
   {
     step: 6,
