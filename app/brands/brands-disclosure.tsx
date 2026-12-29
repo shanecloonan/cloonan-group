@@ -4,8 +4,16 @@ import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import ShareCardItem, { type ShareCard } from "./share-card-item";
 import AddBrandForm from "./add-brand-form";
+import BrandLayoutPanel from "./brand-layout-panel";
+import type { BrandPlacementChoice } from "@/lib/brand-listings";
 
-export default function BrandsDisclosure({ cards }: { cards: ShareCard[] }) {
+export default function BrandsDisclosure({
+  cards,
+  choices,
+}: {
+  cards: ShareCard[];
+  choices: BrandPlacementChoice[];
+}) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -45,6 +53,7 @@ export default function BrandsDisclosure({ cards }: { cards: ShareCard[] }) {
                 </li>
               ))}
             </ul>
+            <BrandLayoutPanel brands={choices} />
             <AddBrandForm />
           </>
         ) : null}
