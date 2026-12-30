@@ -3,6 +3,7 @@ import {
   BRAND_SEED,
   PROJECT_SEED,
   comDomain,
+  isRetiredBrand,
   subsidiaryUrl,
   type SubsidiarySeed,
 } from "@/app/brands/subsidiaries";
@@ -92,7 +93,10 @@ async function loadAddedListings() {
     )
     .order("created_at", { ascending: true });
   if (error || !data) return [] as BrandListingRow[];
-  return (data as BrandListingRow[]).filter((row) => !SEED_DOMAINS.has(row.domain));
+  return (data as BrandListingRow[]).filter(
+    (row) =>
+      !SEED_DOMAINS.has(row.domain) && !isRetiredBrand(row.name, row.domain),
+  );
 }
 
 function resolvedPlacement(
@@ -143,26 +147,30 @@ export async function loadBrandPage(seedTop: ShareCard[], seedMore: ShareCard[])
       placement: resolvedPlacement(row.domain, row.placement, overrides),
       sortOrder: overrides.get(row.domain)?.sortOrder ?? null,
     })),
-  ];
+  ].filter((entry) => !isRetiredBrand(entry.card.name, entry.card.domain));
 
   const top = orderGroup(entries.filter((entry) => entry.placement === "top"));
   const more = orderGroup(entries.filter((entry) => entry.placement === "more"));
   const ordered = [...top, ...more];
 
   return {
-    top: top.map((entry) => entry.card),
-    more: more.map((entry) => entry.card),
+    top: ordered.map((entry) => entry.card),
+    more: [] as ShareCard[],
     choices: ordered.map((entry) => ({
       name: entry.card.name,
       domain: entry.card.domain,
-      placement: entry.placement,
+      placement: "top" as const,
     })),
   };
 }
 
 export async function listedBrandDomains() {
-  const domains = new Set(SEED_DOMAINS);
+  const domains = new Set(
+    [...SEED_DOMAINS].filter((domain) => !isRetiredBrand(undefined, domain)),
+  );
   const added = await loadAddedListings();
-  for (const row of added) domains.add(row.domain);
+  for (const row of added) {
+    if (!isRetiredBrand(row.name, row.domain)) domains.add(row.domain);
+  }
   return domains;
 }
