@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "DeFi",
+  title: "MONEY",
   description: "MoneyFund DeFi contracts, wallets, and dividend tools.",
 };
 

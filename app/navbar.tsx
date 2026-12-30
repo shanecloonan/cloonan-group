@@ -8,8 +8,7 @@ import { useWallet } from "@/lib/wallet-context";
 const BASE_NAV = [
   { label: "Home", href: "/" },
   { label: "Brands", href: "/brands" },
-  { label: "DeFi", href: "/defi" },
-  { label: "About", href: "/about" },
+  { label: "MONEY", href: "/defi" },
 ];
 
 export default function Navbar() {
