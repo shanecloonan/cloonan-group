@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isRetiredBrand } from "@/app/brands/subsidiaries";
 import { SEED_DOMAINS } from "@/lib/brand-listings";
 import { SafeFetchError } from "@/lib/safe-fetch";
 import { fetchSharePreview } from "@/lib/share-preview";
@@ -38,7 +39,10 @@ export async function POST(request: Request) {
   try {
     const preview = await fetchSharePreview(url);
 
-    if (SEED_DOMAINS.has(preview.domain)) {
+    if (
+      SEED_DOMAINS.has(preview.domain) ||
+      isRetiredBrand(preview.name, preview.domain)
+    ) {
       return jsonError("That website is already listed.", 409);
     }
 

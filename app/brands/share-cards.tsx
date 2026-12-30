@@ -20,26 +20,19 @@ const SHARE_IMAGE: Record<string, string> = {
   Aerdale: "/brands/share/aerdale.png",
   Deltamorph: "/brands/share/deltamorph.png",
   "Staten Richmond": "/brands/share/statenrichmond.png",
-  Everyonesinfo: "/brands/share/everyonesinfo.jpg",
   "AI Backing": "/brands/share/aibacking.png",
   "Daily 2x": "/brands/share/daily2x.png",
   "PFP Chain": "/brands/share/pfpchain.png",
   "TVN News": "/brands/share/tvnnews.jpg",
   "Saint Holland": "/brands/share/saintholland.jpg",
   "Stock FUD": "/brands/share/stockfud.png",
-  THC5: "/brands/share/thc5.png",
   "Wit Research": "/brands/share/witresearch.png",
-  "KNA Partners": "/brands/share/knapartners.png",
   "TenX Casino": "/brands/share/tenxcasino.png",
   "NIL Enterprise": "/brands/share/nilenterprise.png",
-  Dakbot: "/brands/share/dakbot.png",
-  Daeland: "/brands/share/daeland.png",
   "AX Defense": "/brands/share/axdefense.png",
   "USD Bill": "/brands/share/usdbill.jpg",
   "Dap Games": "/brands/share/dapgames.png",
-  "Rating Match": "/brands/share/ratingmatch.jpg",
   Pittford: "/brands/share/pittford.jpg",
-  RAV: "/brands/share/ravtv.png",
   Vandeburg: "/brands/share/vandeburg.jpg",
 };
 
@@ -56,7 +49,6 @@ const SHARE_SIZE: Record<
   "Antler Gear": { width: 872, height: 516, background: "#37281d" },
   Deltamorph: { width: 1200, height: 1158, background: "#efeee9" },
   "USD Bill": { width: 1168, height: 784, background: "#ffffff" },
-  "Rating Match": { width: 1408, height: 1408, background: "#ffffff" },
 };
 
 /** Host only: no scheme, no www. */
@@ -82,10 +74,10 @@ function toShareCard(seed: SubsidiarySeed): ShareCard {
   };
 }
 
-/** Brands shown in the visible top group, in seed order. */
+/** Built-in brands that default to the first group, in seed order. */
 export const PROJECT_CARDS = PROJECT_SEED.map(toShareCard);
 
-/** Brands shown in the expandable more-brands section, in seed order. */
+/** Remaining built-in brands, in seed order. */
 export const BRAND_CARDS = BRAND_SEED.map(toShareCard);
 
 function ShareSection({
@@ -130,11 +122,13 @@ export default function ShareCards({
   moreCards?: ShareCard[];
   choices?: BrandPlacementChoice[];
 }) {
+  const cards = [...topCards, ...moreCards];
+
   return (
     <>
-      <ShareSection id="brands" heading="Brands" cards={topCards} />
+      <ShareSection id="brands" heading="Brands" cards={cards} />
       <section className="relative bg-brand-950 border-t border-brand-800">
-        <BrandsDisclosure cards={moreCards} choices={choices} />
+        <BrandsDisclosure choices={choices} />
       </section>
     </>
   );

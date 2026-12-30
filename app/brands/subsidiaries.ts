@@ -38,11 +38,6 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     desc: "Global Wealth Management.",
   },
   {
-    name: "Everyonesinfo",
-    desc: "Everyone's Information. The world's largest data broker.",
-    site: "www.everyonesinfo.com",
-  },
-  {
     name: "AI Backing",
     desc: "The #1 source of AI funding in North America.",
     site: "www.aibacking.com",
@@ -59,17 +54,9 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     desc: "Write a headline, subheadline, or picture and share it as a parody of a financial newspaper.",
     site: "www.stockfud.com",
   },
-  { name: "THC5", desc: "The new way to get high. High-end laboratory cannabis." },
   { name: "Wit Research", desc: "AI research lab.", site: "www.witresearch.com" },
-  { name: "KNA Partners", desc: "Law firm.", site: "www.knapartners.com" },
   { name: "TenX Casino", desc: "Casino and gaming.", site: "www.tenxcasino.com" },
   { name: "NIL Enterprise", desc: "The name, image, and likeness experts." },
-  { name: "Dakbot", desc: "Dakbot.", site: "www.dakbot.com" },
-  {
-    name: "Daeland",
-    desc: "Territorial Acquisition Initiative.",
-    site: "www.daeland.com",
-  },
   {
     name: "AX Defense",
     desc: "Defense contractor: tactical drones, firearm parts, advanced engineering, and cybersecurity for the US government.",
@@ -85,23 +72,52 @@ export const SUBSIDIARY_SEED: SubsidiarySeed[] = [
     desc: "Pass-and-play mobile games and a first-person shooter.",
   },
   {
-    name: "Rating Match",
-    desc: "Live videos, looksmatched dating.",
-  },
-  {
     name: "Pittford",
     desc: "Pittford.",
-  },
-  {
-    name: "RAV",
-    desc: "Watch videos and listen to tracks on RAV.",
-    site: "ravtv.com",
   },
   {
     name: "Vandeburg",
     desc: "Of the Fortress.",
   },
 ];
+
+/**
+ * Brands removed from /brands. Matched case-insensitively against the
+ * listing name or domain so a submitted copy cannot reappear on the page.
+ */
+const RETIRED_BRAND_KEYS = [
+  "everyonesinfo",
+  "everyonesinformation",
+  "ratingmatch",
+  "ravtv",
+  "daeland",
+  "thc5",
+  "dakbot",
+  "knapartners",
+] as const;
+
+function retiredKey(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/\/.*$/, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+export function isRetiredBrand(name?: string, domain?: string) {
+  const nameKey = retiredKey(name ?? "");
+  const domainKey = retiredKey(domain ?? "");
+  if (nameKey === "rav" || nameKey === "ravtv") return true;
+  return RETIRED_BRAND_KEYS.some(
+    (key) =>
+      nameKey === key ||
+      nameKey.includes(key) ||
+      domainKey === key ||
+      domainKey === `${key}com` ||
+      domainKey.includes(key),
+  );
+}
 
 export function subsidiaryUrl(seed: SubsidiarySeed) {
   if (seed.unlinked) return undefined;

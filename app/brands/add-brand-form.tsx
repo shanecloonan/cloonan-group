@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 export default function AddBrandForm() {
   const router = useRouter();
   const [url, setUrl] = useState("");
-  const [placement, setPlacement] = useState<"top" | "more">("more");
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -20,7 +19,7 @@ export default function AddBrandForm() {
       const response = await fetch("/api/brands", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, placement }),
+        body: JSON.stringify({ url, placement: "top" }),
       });
       const body = (await response.json().catch(() => null)) as
         | { error?: string; name?: string }
@@ -65,32 +64,6 @@ export default function AddBrandForm() {
           className="mt-2 w-full border border-brand-700 bg-brand-950 px-3 py-2.5 text-sm text-brand-100 placeholder:text-brand-600 focus-visible:outline-none focus-visible:border-gold/60"
         />
       </label>
-
-      <fieldset className="mt-4">
-        <legend className="text-[11px] uppercase tracking-[0.14em] text-brand-400 mb-2">
-          Placement
-        </legend>
-        <label className="flex items-center gap-2 text-sm text-brand-200 mb-2">
-          <input
-            type="radio"
-            name="placement"
-            value="top"
-            checked={placement === "top"}
-            onChange={() => setPlacement("top")}
-          />
-          Show at the top
-        </label>
-        <label className="flex items-center gap-2 text-sm text-brand-200">
-          <input
-            type="radio"
-            name="placement"
-            value="more"
-            checked={placement === "more"}
-            onChange={() => setPlacement("more")}
-          />
-          Show in more brands
-        </label>
-      </fieldset>
 
       <button
         type="submit"
